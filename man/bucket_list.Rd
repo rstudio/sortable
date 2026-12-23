@@ -8,7 +8,7 @@ bucket_list(
   header = NULL,
   ...,
   group_name,
-  css_id = group_name,
+  css_id = NULL,
   group_put_max = rep(Inf, length(labels)),
   options = sortable_options(),
   class = "default-sortable",
@@ -30,9 +30,9 @@ value set in Shiny. (\code{input[[group_name]]}). Items can be dragged between
 bucket lists which share the same group name.}
 
 \item{css_id}{This is the css id to use, and must be unique in your shiny
-app. This defaults to the value of \code{group_id}, and will be appended to the
-value "bucket-list-container", to ensure the CSS id is unique for the
-container as well as the embedded rank lists.}
+app. If \code{NULL} (the default), the function generates an id of the form
+\code{bucket_list_id_1}, and will automatically increment for every
+\code{bucket_list}.}
 
 \item{group_put_max}{Not yet implemented}
 

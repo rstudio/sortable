@@ -11,10 +11,7 @@ update_bucket_list(
 )
 }
 \arguments{
-\item{css_id}{This is the css id to use, and must be unique in your shiny
-app. This defaults to the value of \code{group_id}, and will be appended to the
-value "bucket-list-container", to ensure the CSS id is unique for the
-container as well as the embedded rank lists.}
+\item{css_id}{The \code{css_id} of the \code{bucket_list} to update.}
 
 \item{header}{Text that appears at the top of the bucket list.  (This is
 encoded as an HTML \verb{<p>} tag, so not strictly speaking a header.)  Note
