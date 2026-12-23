@@ -61,9 +61,9 @@ is_add_rank_list <- function(x) {
 #'   layout of the components on the page.
 #'
 #' @param css_id This is the css id to use, and must be unique in your shiny
-#'   app. This defaults to the value of `group_id`, and will be appended to the
-#'   value "bucket-list-container", to ensure the CSS id is unique for the
-#'   container as well as the embedded rank lists.
+#'   app. If `NULL` (the default), the function generates an id of the form
+#'   `bucket_list_id_1`, and will automatically increment for every
+#'   `bucket_list`.
 #'
 #' @return A list with class `bucket_list`
 #' @seealso [rank_list], [update_rank_list]
@@ -83,7 +83,7 @@ bucket_list <- function(
   header = NULL,
   ...,
   group_name,
-  css_id = group_name,
+  css_id = NULL,
   group_put_max = rep(Inf, length(labels)),
   options = sortable_options(),
   class = "default-sortable",
@@ -96,6 +96,9 @@ bucket_list <- function(
   assert_that(is_sortable_options(options))
   if (missing(group_name) || is.null(group_name)) {
     group_name <- increment_bucket_group()
+  }
+  if (is.null(css_id)) {
+    css_id <- increment_bucket_list()
   }
 
   orientation <- match.arg(orientation)
