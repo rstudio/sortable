@@ -19,3 +19,8 @@ inst/tutorials/*/*.html
 revdep/*
 
 /.quarto/
+.positai
+.httr-oauth
+.DS_Store
+.quarto
+CLAUDE.md
