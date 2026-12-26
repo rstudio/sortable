@@ -39,4 +39,5 @@ sortable/scripts
 ^revdep$
 ^\.positai$
 ^\.claude$
+^\.vscode$
 CLAUDE.md
