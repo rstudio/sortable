@@ -4,6 +4,8 @@
 
 ### Bug fixes
 
+- The startup message can now be suppressed with
+  [`suppressPackageStartupMessages()`](https://rdrr.io/r/base/message.html).
 - [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md)
   now applies `options` to each rank list. Previously these were
   ignored. Options set in
