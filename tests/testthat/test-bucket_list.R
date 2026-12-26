@@ -51,3 +51,37 @@ test_that("Can create bucket_list", {
 
 })
 
+test_that("bucket_list() passes options to each rank list", {
+  z <- bucket_list(
+    header = "Header",
+    add_rank_list(text = "From", labels = c("a", "b"), input_id = "from"),
+    add_rank_list(text = "To", labels = NULL, input_id = "to"),
+    group_name = "bucket",
+    options = sortable_options(animation = 987)
+  )
+  html <- as.character(htmltools::renderTags(z)$html)
+
+  matches <- regmatches(html, gregexpr('"animation":[0-9]+', html))[[1]]
+  expect_equal(matches, rep('"animation":987', 2))
+})
+
+test_that("add_rank_list() options override bucket_list() options", {
+  z <- bucket_list(
+    header = "Header",
+    add_rank_list(
+      text = "From",
+      labels = c("a", "b"),
+      input_id = "from",
+      options = sortable_options(animation = 987, group = "ignored")
+    ),
+    add_rank_list(text = "To", labels = NULL, input_id = "to"),
+    group_name = "bucket",
+    options = sortable_options(animation = 123)
+  )
+  html <- as.character(htmltools::renderTags(z)$html)
+
+  animation <- regmatches(html, gregexpr('"animation":[0-9]+', html))[[1]]
+  expect_equal(animation, c('"animation":987', '"animation":123'))
+  group <- regmatches(html, gregexpr('"group":"[^"]+"', html))[[1]]
+  expect_equal(group, rep('"group":"bucket"', 2))
+})

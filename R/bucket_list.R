@@ -37,6 +37,10 @@ is_add_rank_list <- function(x) {
 #' A bucket list can contain more than one [rank_list] and allows drag-and-drop
 #' of items between the different lists.
 #'
+#' The `options` apply to every rank list in the bucket list. To change the
+#' options of a single rank list, use the `options` argument of [add_rank_list],
+#' which takes precedence.  The `group` option is always set to `group_name`.
+#'
 #' @template options
 #'
 #' @param header Text that appears at the top of the bucket list.  (This is
@@ -117,13 +121,16 @@ bucket_list <- function(
     if (is.null(dot$css_id)) {
       dot$css_id <- increment_rank_list()
     }
-    modifyList(
-      dot,
-      val = list(
-        options = sortable_options(group = group_name),
-        class = paste(class, paste0("column_", i))
-      )
-    )
+
+    # options in add_rank_list() override those in bucket_list(), but the group
+    # is always set by group_name
+    if (!is.null(dot$options)) {
+      assert_that(is_sortable_options(dot$options))
+      options <- modifyList(options, dot$options)
+    }
+    dot$options <- modifyList(options, sortable_options(group = group_name))
+    dot$class <- paste(class, paste0("column_", i))
+    dot
   })
 
   css_ids <- vapply(dots, function(dot) dot$css_id, character(1))

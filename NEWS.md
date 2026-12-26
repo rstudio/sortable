@@ -1,5 +1,11 @@
 # sortable (development version)
 
+## Bug fixes
+
+* `bucket_list()` now applies `options` to each rank list. Previously these were ignored. Options set in `add_rank_list()` take precedence.
+* `update_bucket_list()` now works after calling `enable_modules()`.
+* `update_rank_list()` now updates `labels` inside a `shiny` module, after calling `enable_modules()`.
+
 ## Updates
 
 * Update `Sortable.js` to version 1.15.7
