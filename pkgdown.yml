@@ -1,5 +1,5 @@
 pandoc: 3.8.3
-pkgdown: 2.2.0
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   built_in: built_in.html
@@ -9,7 +9,7 @@ articles:
   understanding_sortable_js: understanding_sortable_js.html
   updating_rank_list: updating_rank_list.html
   using_custom_css: using_custom_css.html
-last_built: 2026-02-18T08:48Z
+last_built: 2026-12-26T19:03Z
 urls:
   reference: https://rstudio.github.io/sortable/reference
   article: https://rstudio.github.io/sortable/articles

@@ -73,6 +73,14 @@ bucket_list(
 
 A list with class `bucket_list`
 
+## Details
+
+The `options` apply to every rank list in the bucket list. To change the
+options of a single rank list, use the `options` argument of
+[add_rank_list](https://rstudio.github.io/sortable/reference/add_rank_list.md),
+which takes precedence. The `group` option is always set to
+`group_name`.
+
 ## See also
 
 [rank_list](https://rstudio.github.io/sortable/reference/rank_list.md),

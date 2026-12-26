@@ -1,5 +1,25 @@
 # Changelog
 
+## sortable (development version)
+
+### Bug fixes
+
+- [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md)
+  now applies `options` to each rank list. Previously these were
+  ignored. Options set in
+  [`add_rank_list()`](https://rstudio.github.io/sortable/reference/add_rank_list.md)
+  take precedence.
+- [`update_bucket_list()`](https://rstudio.github.io/sortable/reference/update_bucket_list.md)
+  now works after calling
+  [`enable_modules()`](https://rstudio.github.io/sortable/reference/modules.md).
+- [`update_rank_list()`](https://rstudio.github.io/sortable/reference/update_rank_list.md)
+  now updates `labels` inside a `shiny` module, after calling
+  [`enable_modules()`](https://rstudio.github.io/sortable/reference/modules.md).
+
+### Updates
+
+- Update `Sortable.js` to version 1.15.7
+
 ## sortable 0.6.0
 
 CRAN release: 2025-12-14
