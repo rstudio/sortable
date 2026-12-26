@@ -1,3 +1,10 @@
+# sortable (development version)
+
+## Updates
+
+* Update `Sortable.js` to version 1.15.7
+
+
 # sortable 0.6.0
 
 ## Bug fixes
