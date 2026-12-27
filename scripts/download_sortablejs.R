@@ -5,7 +5,7 @@ get_new_sortable_version <- function() {
 }
 get_new_sortable_version()
 
-sortable_version <- "1.15.6"
+sortable_version <- "1.15.7"
 yaml_version <- sortable_version
 
 

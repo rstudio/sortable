@@ -51,6 +51,11 @@ A list with class \code{bucket_list}
 A bucket list can contain more than one \link{rank_list} and allows drag-and-drop
 of items between the different lists.
 }
+\details{
+The \code{options} apply to every rank list in the bucket list. To change the
+options of a single rank list, use the \code{options} argument of \link{add_rank_list},
+which takes precedence.  The \code{group} option is always set to \code{group_name}.
+}
 \examples{
 ## -- example-bucket-list ---------------------------------------------
 

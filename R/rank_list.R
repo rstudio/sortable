@@ -193,7 +193,7 @@ update_rank_list <- function(css_id, text = NULL, labels = NULL,
 #' }
 update_bucket_list <- function(css_id, header = NULL,
                              session = shiny::getDefaultReactiveDomain()) {
-  inputId <- paste0("bucket-list-", css_id)
+  inputId <- as_bucket_list_id(css_id)
   message <- dropNulls(list(id = inputId, header = header))
   session$sendInputMessage(inputId, message)
 }

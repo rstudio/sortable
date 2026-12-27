@@ -22,12 +22,14 @@ $.extend(ranklistBinding, {
     }
 
     if (data.labels) {
-      const short_id = data.id.replace(/^rank-list-/, "");
-      $('#' + short_id).html(data.labels);
-      const label_ids = $('#' + short_id).children().map((idx, child) => {
+      // Find the list from the container, since inside a shiny module data.id
+      // does not include the namespace
+      const list = $(el).children(".rank-list");
+      list.html(data.labels);
+      const label_ids = list.children().map((idx, child) => {
         return $(child).attr("data-rank-id") || $.trim(child.innerHTML);
       }).toArray();
-      Shiny.setInputValue(short_id, label_ids, {priority: 'event'});
+      Shiny.setInputValue(list.attr("id"), label_ids, {priority: 'event'});
     }
 
   },
