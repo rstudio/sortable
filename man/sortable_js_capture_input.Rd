@@ -71,7 +71,7 @@ system.file("shiny/drag_vars_to_plot/app.R", package = "sortable")
 \seealso{
 \link{sortable_js} and \link{rank_list}.
 
-Other JavaScript functions: 
-\code{\link{chain_js_events}()}
+Other JavaScript functions:
+\code{\link[=chain_js_events]{chain_js_events()}}
 }
 \concept{JavaScript functions}

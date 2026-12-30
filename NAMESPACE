@@ -22,17 +22,23 @@ export(sortable_options)
 export(sortable_output)
 export(update_bucket_list)
 export(update_rank_list)
-importFrom(assertthat,"on_failure<-")
-importFrom(assertthat,assert_that)
-importFrom(assertthat,is.string)
-importFrom(htmltools,tagList)
-importFrom(htmltools,tags)
+importFrom(assertthat,
+  "on_failure<-",
+  assert_that,
+  is.string
+)
+importFrom(htmltools,
+  tagList,
+  tags
+)
 importFrom(htmlwidgets,shinyWidgetOutput)
-importFrom(learnr,disable_all_tags)
-importFrom(learnr,mark_as)
-importFrom(learnr,question_is_correct)
-importFrom(learnr,question_is_valid)
-importFrom(learnr,question_ui_completed)
-importFrom(learnr,question_ui_initialize)
-importFrom(learnr,question_ui_try_again)
+importFrom(learnr,
+  disable_all_tags,
+  mark_as,
+  question_is_correct,
+  question_is_valid,
+  question_ui_completed,
+  question_ui_initialize,
+  question_ui_try_again
+)
 importFrom(utils,modifyList)
