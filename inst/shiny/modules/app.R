@@ -1,20 +1,27 @@
 ## ---- modules-app -----------------------------------------------------
-## Example shiny app that dynamically updates a rank list
+## Example shiny app that dynamically updates rank lists inside shiny modules
 
 library(shiny)
 library(sortable)
 library(magrittr)
 
+# opt in to support for shiny modules
+enable_modules()
+
 # shiny module ui ----
 mod_rank_list_ui <- function(id, text, labels) {
   ns <- NS(id)
-  fluidRow(
-  rank_list(text, labels, input_id = ns("rank_list_1")),
-  verbatimTextOutput(ns("results"))
+  tagList(
+    actionButton(ns("btnUpdateRank"), label = "Update rank list title"),
+    actionButton(ns("btnChangeLabels"), label = "Change labels"),
+    actionButton(ns("btnSortLabels"), label = "Sort labels"),
+    actionButton(ns("btnEmptyLabels"), label = "Empty labels"),
+    rank_list(text, labels, input_id = ns("rank_list_1")),
+    verbatimTextOutput(ns("results"))
   )
 }
 
-# shiny module serevr ----
+# shiny module server ----
 mod_rank_list_server <- function(id) {
   moduleServer(id, function(input, output, session) {
     counter_bucket <- reactiveVal(1)
@@ -26,7 +33,7 @@ mod_rank_list_server <- function(id) {
     observe({
       update_rank_list(
         "rank_list_1",
-        text = paste("You pressed the update button", counter_bucket(), "times"),
+        text = paste("You pressed the update button", counter_bucket(), "times")
       )
       counter_bucket(counter_bucket() + 1)
     }) %>%
@@ -68,16 +75,6 @@ ui <- fluidPage(
   ),
   fluidRow(
     column(
-      width = 12,
-      h2("Modify a rank list"),
-      actionButton("btnUpdateRank", label = "Update rank list title"),
-      actionButton("btnChangeLabels", label = "Change labels"),
-      actionButton("btnSortLabels", label = "Sort labels"),
-      actionButton("btnEmptyLabels", label = "Empty labels")
-    )
-  ),
-  fluidRow(
-    column(
       width = 6,
         h2("Rank list A"),
         mod_rank_list_ui(
@@ -95,14 +92,14 @@ ui <- fluidPage(
         labels = LETTERS[6:10]
       )
     )
-  ),
+  )
 )
 
 
 # shiny server ----
 server <- function(input, output, session) {
   mod_rank_list_server("rl1")
-  results_2 <- mod_rank_list_server("rl2")
+  mod_rank_list_server("rl2")
 }
 
 shinyApp(ui, server)

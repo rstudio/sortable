@@ -6,6 +6,7 @@
 * `bucket_list()` now applies `options` to each rank list. Previously these were ignored. Options set in `add_rank_list()` take precedence.
 * `update_bucket_list()` now works after calling `enable_modules()`.
 * `update_rank_list()` now updates `labels` inside a `shiny` module, after calling `enable_modules()`.
+* The example app for `shiny` modules now works, and the example for `update_bucket_list()` finds its app.
 
 ## Documentation
 

@@ -1,6 +1,3 @@
-# TODO: Create demo app with modules
-# TODO: Ensure module settings for id gets passed to JavaScript binding
-
 # create environment for storing shiny module status
 sortable_env = new.env()
 sortable_env$modules = FALSE

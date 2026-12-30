@@ -185,7 +185,7 @@ update_rank_list <- function(css_id, text = NULL, labels = NULL,
 #' ## Example of a shiny app that updates a bucket list and rank list
 #' if (interactive()) {
 #'   app <- system.file(
-#'     "shiny/update/app.R",
+#'     "shiny/update_bucket_list/app.R",
 #'     package = "sortable"
 #'   )
 #'   shiny::runApp(app)
