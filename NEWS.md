@@ -7,6 +7,10 @@
 * `update_bucket_list()` now works after calling `enable_modules()`.
 * `update_rank_list()` now updates `labels` inside a `shiny` module, after calling `enable_modules()`.
 
+## Documentation
+
+* New vignette on linking independent rank lists with a shared group. #51
+
 ## Updates
 
 * Update `Sortable.js` to version 1.15.7

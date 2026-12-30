@@ -54,6 +54,7 @@ articles:
   - novel_solutions
   - cloning
   - updating_rank_list
+  - grouped_lists
 
 - title: Using `sortable` with `shiny` modules
   contents:
