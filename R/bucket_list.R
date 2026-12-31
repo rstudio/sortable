@@ -41,6 +41,9 @@ is_add_rank_list <- function(x) {
 #' options of a single rank list, use the `options` argument of [add_rank_list],
 #' which takes precedence.  The `group` option is always set to `group_name`.
 #'
+#' The `class` also applies to every rank list. If you set `class` in
+#' [add_rank_list], it is added to the classes of that rank list.
+#'
 #' @template options
 #'
 #' @param header Text that appears at the top of the bucket list.  (This is
@@ -129,7 +132,7 @@ bucket_list <- function(
       options <- modifyList(options, dot$options)
     }
     dot$options <- modifyList(options, sortable_options(group = group_name))
-    dot$class <- paste(class, paste0("column_", i))
+    dot$class <- paste(c(class, paste0("column_", i), dot$class), collapse = " ")
     dot
   })
 

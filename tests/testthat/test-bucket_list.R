@@ -85,3 +85,43 @@ test_that("add_rank_list() options override bucket_list() options", {
   group <- regmatches(html, gregexpr('"group":"[^"]+"', html))[[1]]
   expect_equal(group, rep('"group":"bucket"', 2))
 })
+
+test_that("bucket_list() keeps the class set in add_rank_list()", {
+  z <- bucket_list(
+    header = "Header",
+    add_rank_list(
+      text = "From",
+      labels = c("a", "b"),
+      input_id = "from",
+      class = c("custom-1", "custom-2")
+    ),
+    add_rank_list(text = "To", labels = NULL, input_id = "to"),
+    group_name = "bucket"
+  )
+  html <- as.character(htmltools::renderTags(z)$html)
+
+  classes <- regmatches(html, gregexpr('rank-list-container [^"]+', html))[[1]]
+  expect_equal(
+    classes,
+    c(
+      "rank-list-container default-sortable column_1 custom-1 custom-2",
+      "rank-list-container default-sortable column_2"
+    )
+  )
+})
+
+test_that("bucket_list() sets its input if it loads before Shiny is ready", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("shinytest2")
+
+  app <- shinytest2::AppDriver$new(test_path("apps", "bucket_list"))
+  withr::defer(app$stop())
+
+  expect_equal(
+    app$get_value(input = "bucket"),
+    list(from = c("a", "b"), to = "c")
+  )
+  logs <- app$get_logs()
+  expect_no_match(logs$message, "setInputValue is not a function")
+})

@@ -55,6 +55,9 @@ of items between the different lists.
 The \code{options} apply to every rank list in the bucket list. To change the
 options of a single rank list, use the \code{options} argument of \link{add_rank_list},
 which takes precedence.  The \code{group} option is always set to \code{group_name}.
+
+The \code{class} also applies to every rank list. If you set \code{class} in
+\link{add_rank_list}, it is added to the classes of that rank list.
 }
 \examples{
 ## -- example-bucket-list ---------------------------------------------
