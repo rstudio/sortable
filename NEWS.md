@@ -6,6 +6,7 @@
 * `bucket_list()` now applies `options` to each rank list. Previously these were ignored. Options set in `add_rank_list()` take precedence.
 * `update_bucket_list()` now works after calling `enable_modules()`.
 * `update_rank_list()` now updates `labels` inside a `shiny` module, after calling `enable_modules()`.
+* `bucket_list()` now always sets its input value when the app starts. Previously this sometimes failed with the error "Shiny.setInputValue is not a function". #124
 * The example app for `shiny` modules now works, and the example for `update_bucket_list()` finds its app.
 
 ## Documentation

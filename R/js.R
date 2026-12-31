@@ -92,7 +92,9 @@ sortable_js_capture_bucket_input <- function(input_id, input_ids, css_ids) {
       ret[input_id] = undefined;
     }
   });
-  Shiny.setInputValue(\"%s:sortablejs.bucket_list\", ret)
+  Shiny.initializedPromise.then(() => {
+    Shiny.setInputValue(\"%s:sortablejs.bucket_list\", ret)
+  });
 }"
 
   js <- sprintf(
