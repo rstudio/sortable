@@ -20,7 +20,10 @@ rank_list(
 \item{labels}{A character vector with the text to display inside the widget.
 This can also be a list of html tag elements.  The text content of each
 label or label name will be used to set the shiny \code{input_id} value.
-To create an empty \code{rank_list}, use \code{labels = list()}.}
+To create an empty \code{rank_list}, use \code{labels = list()}.
+If more than one label has the same text, give each a unique name, e.g.
+\code{list(id1 = "Text", id2 = "Text")}. Otherwise the input value stays the same
+if you swap these labels, and Shiny doesn't detect the change.}
 
 \item{input_id}{output variable to read the plot/image from.}
 

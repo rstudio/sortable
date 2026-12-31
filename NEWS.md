@@ -18,11 +18,13 @@
 * `bucket_list()` now keeps the `class` set in `add_rank_list()`. Previously this was ignored. #115
 * `bucket_list()` now always sets its input value when the app starts. Previously this sometimes failed with the error "Shiny.setInputValue is not a function". #124
 * `onMove` can now return `false` to prevent a move in a `bucket_list()`. Previously the value was ignored, because `chain_js_events()` did not return the values of its functions.
+* `sortable_js()`, `rank_list()` and `bucket_list()` now work if you use an app object in `shinytest2`, and the app doesn't load `sortable`. #123
 * The example app for `shiny` modules now works, and the example for `update_bucket_list()` finds its app.
 
 ## Documentation
 
 * New vignette on linking independent rank lists with a shared group. #51
+* The help for `rank_list()` and `sortable_js_capture_input()` explains how to detect changes if items have the same text. #121
 
 ## Updates
 

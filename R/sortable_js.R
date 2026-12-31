@@ -43,9 +43,15 @@ sortable_js <- function(
     height = height,
     package = "sortable",
     elementId = elementId, # nolint
-    preRenderHook = preRenderHook # nolint
+    preRenderHook = if (is.null(preRenderHook)) keep_widget else preRenderHook # nolint
   )
 }
+
+# This doesn't change the widget. But since the function belongs to the sortable
+# namespace, R loads sortable if the widget is restored in a new process, e.g. when
+# shinytest2 runs an app object. Without this, the widget is not rendered and the
+# input handlers are not registered, unless the app loads sortable.
+keep_widget <- function(x) x
 
 #' Widget output function for use in Shiny.
 #'

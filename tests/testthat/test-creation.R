@@ -38,3 +38,46 @@ test_that( "css_id and options passed as expected", {
     )
   )
 })
+
+test_that("widgets load the sortable package when they are used in a new process", {
+  # R loads a namespace if it restores a function that belongs to it
+  hook <- sortable_js("id")$preRenderHook
+  expect_type(hook, "closure")
+  expect_equal(environmentName(topenv(environment(hook))), "sortable")
+
+  # the hook does not change the widget, and users can still set their own
+  widget <- sortable_js("id")
+  expect_identical(hook(widget), widget)
+  own_hook <- function(x) x
+  expect_identical(sortable_js("id", preRenderHook = own_hook)$preRenderHook, own_hook)
+})
+
+test_that("widgets work in a shiny app object that doesn't load sortable", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("shinytest2")
+
+  # shinytest2 saves this app, and runs it in a new process. Nothing else in the app
+  # must load sortable. The functions in a test belong to the sortable namespace, so
+  # change the environment of the server function.
+  server <- function(input, output, session) {}
+  environment(server) <- globalenv()
+
+  app <- shinytest2::AppDriver$new(
+    shiny::shinyApp(
+      ui = shiny::fluidPage(
+        rank_list(text = "Ranks", labels = c("a", "b"), input_id = "ranks"),
+        shiny::tags$ul(id = "list", shiny::tags$li("c"), shiny::tags$li("d")),
+        sortable_js(
+          css_id = "list",
+          options = sortable_options(onLoad = sortable_js_capture_input("items"))
+        )
+      ),
+      server = server
+    )
+  )
+  withr::defer(app$stop())
+
+  expect_equal(app$get_value(input = "ranks"), c("a", "b"))
+  expect_equal(app$get_value(input = "items"), c("c", "d"))
+})

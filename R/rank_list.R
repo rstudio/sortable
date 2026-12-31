@@ -45,6 +45,9 @@ as_label_tags <- function(labels) {
 #'   This can also be a list of html tag elements.  The text content of each
 #'   label or label name will be used to set the shiny `input_id` value.
 #'   To create an empty `rank_list`, use `labels = list()`.
+#'   If more than one label has the same text, give each a unique name, e.g.
+#'   `list(id1 = "Text", id2 = "Text")`. Otherwise the input value stays the same
+#'   if you swap these labels, and Shiny doesn't detect the change.
 #'
 #' @param text Text to appear at top of list.
 #'

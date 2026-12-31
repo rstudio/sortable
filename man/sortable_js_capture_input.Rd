@@ -22,12 +22,15 @@ set as an object}
 A character vector with class \code{JS_EVAL}. See \code{\link[htmlwidgets:JS]{htmlwidgets::JS()}}.
 }
 \description{
-This captures the state of a \code{sortable} list.  It will look for a \code{data-rank-id}
-attribute of the first child for each element.  If no? attribute exists for
-that particular item's first child, the inner text will be used as an
-identifier.
+This captures the state of a \code{sortable} list.  The value of each item is its
+\code{data-rank-id} attribute.  If an item doesn't have this attribute, the value is
+its inner text.
 }
 \details{
+If more than one item has the same text, give each a unique \code{data-rank-id}.
+Otherwise the input value stays the same if you swap these items, and Shiny
+doesn't detect the change.
+
 This method is used with the \code{onSort} option of \code{sortable_js}. See
 \code{\link[=sortable_options]{sortable_options()}}.
 }
