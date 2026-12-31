@@ -277,3 +277,101 @@ test_that("warn_duplicate_input() does not trust values from the browser", {
   expect_length(sortable_env$duplicate_inputs, 20)
   expect_no_warning(warn_duplicate_input(list(duplicate("another"))))
 })
+
+test_that("bucket_list() keeps the pull and put options of the group", {
+  groups <- function(...) {
+    z <- bucket_list(
+      header = NULL,
+      add_rank_list(text = "1", labels = "a", input_id = "one", ...),
+      add_rank_list(text = "2", labels = "b", input_id = "two"),
+      group_name = "bucket",
+      options = sortable_options(group = list(name = "ignored", pull = "clone"))
+    )
+    html <- as.character(htmltools::renderTags(z)$html)
+    regmatches(html, gregexpr('"group":[{][^}]+[}]', html))[[1]]
+  }
+  default <- '"group":{"name":"bucket","pull":"clone"}'
+
+  expect_equal(groups(), c(default, default))
+  # a group in add_rank_list() is combined with the one in bucket_list()
+  expect_equal(
+    groups(options = sortable_options(group = list(put = FALSE))),
+    c('"group":{"name":"bucket","pull":"clone","put":false}', default)
+  )
+  expect_equal(
+    groups(options = sortable_options(group = list(pull = FALSE))),
+    c('"group":{"name":"bucket","pull":false}', default)
+  )
+  # a string is only a name, and the name is always the group_name
+  expect_equal(
+    groups(options = sortable_options(group = "ignored")),
+    c(default, default)
+  )
+})
+
+test_that("group_put_max is deprecated in bucket_list()", {
+  add <- add_rank_list(text = "1", labels = "a", input_id = "one")
+  expect_no_warning(bucket_list(header = NULL, add, group_name = "bucket"))
+  expect_warning(
+    z <- bucket_list(header = NULL, add, group_name = "bucket", group_put_max = 1),
+    "`group_put_max` argument of bucket_list() is deprecated",
+    fixed = TRUE,
+    class = "deprecatedWarning"
+  )
+  expect_s3_class(z, "bucket_list")
+})
+
+# Drag the first item of one rank list to the first item of another
+drag_item <- function(app, from, to) {
+  center <- function(id) {
+    unlist(app$get_js(sprintf(
+      "(() => {
+        const box = document.querySelector('#%s .rank-list-item').getBoundingClientRect();
+        return [box.x + box.width / 2, box.y + box.height / 2];
+      })()",
+      id
+    )))
+  }
+  mouse <- function(type, at, buttons = 1) {
+    app$get_chromote_session()$Input$dispatchMouseEvent(
+      type = type, x = at[1], y = at[2],
+      button = "left", buttons = buttons, clickCount = 1
+    )
+    Sys.sleep(0.04)
+  }
+  start <- center(from)
+  end <- center(to)
+  mouse("mousePressed", start)
+  for (i in seq(0.1, 1, by = 0.1)) mouse("mouseMoved", start + (end - start) * i)
+  mouse("mouseMoved", end + 2)
+  mouse("mouseReleased", end + 2, buttons = 0)
+  app$wait_for_idle()
+}
+
+test_that("pull and put control what can be dragged in a bucket_list()", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("shinytest2")
+
+  app <- shinytest2::AppDriver$new(
+    test_path("apps", "bucket_list_drag"),
+    width = 1000,
+    height = 1000
+  )
+  withr::defer(app$stop())
+
+  # the list accepts one more item, and then it is full
+  drag_item(app, "from", "max_2")
+  expect_setequal(app$get_value(input = "max_2"), c("a", "x"))
+  drag_item(app, "from", "max_2")
+  expect_setequal(app$get_value(input = "max_2"), c("a", "x"))
+
+  drag_item(app, "from", "none")
+  expect_equal(app$get_value(input = "none"), "y")
+  expect_setequal(app$get_value(input = "from"), c("b", "c"))
+
+  # the item is copied, so it stays in the first list
+  drag_item(app, "clone_from", "clone_to")
+  expect_setequal(app$get_value(input = "clone_to"), c("d", "z"))
+  expect_setequal(app$get_value(input = "clone_from"), c("d", "e"))
+})

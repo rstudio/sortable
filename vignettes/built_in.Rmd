@@ -110,3 +110,30 @@ knitr::read_chunk(
 ```{r bucket-list-app, eval=FALSE}
 ```
 
+### Limit the number of items
+
+To control which items a rank list accepts, set the `put` element of the `group` option. This can be a JavaScript function that returns `true` if the list accepts the item. For example, this list accepts at most 3 items:
+
+```{r, eval=FALSE}
+bucket_list(
+  header = "Choose your favourites",
+  group_name = "favourites",
+  add_rank_list(
+    text = "Drag from here",
+    labels = c("a", "b", "c", "d", "e"),
+    input_id = "all_items"
+  ),
+  add_rank_list(
+    text = "Up to 3 items",
+    labels = NULL,
+    input_id = "top_3",
+    options = sortable_options(
+      group = list(
+        put = htmlwidgets::JS("function(to) { return to.el.children.length < 3; }")
+      )
+    )
+  )
+)
+```
+
+You don't have to give the group a name, since this is always the `group_name` of the `bucket_list()`.
