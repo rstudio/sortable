@@ -59,3 +59,23 @@ test_that("update_rank_list() updates labels inside a module", {
   expect_equal(app$get_text("#mod-ranks .rank-list-item"), c("x", "y", "z"))
   expect_equal(app$get_value(input = "mod-ranks"), c("x", "y", "z"))
 })
+
+test_that("modules example app updates only its own rank list", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("shinytest2")
+  skip_if_not_installed("magrittr")
+
+  app <- shinytest2::AppDriver$new(system.file("shiny/modules", package = "sortable"))
+  withr::defer(app$stop())
+
+  app$click("rl2-btnUpdateRank", wait_ = FALSE)
+  app$click("rl2-btnEmptyLabels", wait_ = FALSE)
+  app$wait_for_idle()
+  expect_match(
+    app$get_text("#rl2-rank_list_1-rank-list .rank-list-title"),
+    "You pressed the update button"
+  )
+  expect_length(app$get_value(input = "rl2-rank_list_1"), 0)
+  expect_equal(app$get_value(input = "rl1-rank_list_1"), letters[1:5])
+})
