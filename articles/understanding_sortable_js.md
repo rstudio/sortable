@@ -153,9 +153,9 @@ knitr::read_chunk(
 The `sortable` JS library allows movable tabs inside a Shiny (and also
 not Shiny) app.  
 By adding just one line of code and an `id` to this RStudio [Tabset
-example](https://github.com/rstudio/shiny/tree/master/006-tabsets), you
-get tabs that the user can re-arrange. You can copy and paste to see it
-for yourself, or `runGist("2dbe45f77b65e28acab9")`.
+example](https://github.com/rstudio/shiny-examples/tree/main/006-tabsets),
+you get tabs that the user can re-arrange. You can copy and paste to see
+it for yourself, or `runGist("2dbe45f77b65e28acab9")`.
 
 The modified code snippet is:
 
@@ -183,7 +183,7 @@ And the full code:
 
 
 # all credit for code goes to RStudio
-# https://github.com/rstudio/shiny/tree/main/006-tabsets
+# https://github.com/rstudio/shiny-examples/tree/main/006-tabsets
 library(sortable)
 library(shiny)
 

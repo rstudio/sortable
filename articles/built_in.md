@@ -25,68 +25,12 @@ list. The app demonstrates three types of drag-and-drop behaviour:
 - Multi-drag, to select multiple items and drag as a group
 - Swap, to swap two items
 
-## Default, multi-drag and swapping behaviour
+Loading...
 
-- [Default](_w_6683af0ad7074db99d5083738ca386aa/#tab-3881-1)
-- [Multi-drag](_w_6683af0ad7074db99d5083738ca386aa/#tab-3881-2)
-- [Swap](_w_6683af0ad7074db99d5083738ca386aa/#tab-3881-3)
+[Powered by ![Connect Cloud by
+Posit](https://cdn.connect.posit.cloud/assets/connect-cloud-reverse-v1.svg)](https://connect.posit.cloud/)
 
-**Exercise**
-
-Drag the items in any desired order
-
-one
-
-two
-
-three
-
-*Complex* html tag without a name
-
-*Complex* html tag with name: 'five'
-
-**Result**
-
-``` shiny-text-output
-```
-
-**Exercise**
-
-You can select multiple items, then drag as a group
-
-one
-
-two
-
-three
-
-*Complex* html tag without a name
-
-*Complex* html tag with name: 'five'
-
-**Result**
-
-``` shiny-text-output
-```
-
-**Exercise**
-
-Notice that dragging causes items to swap
-
-one
-
-two
-
-three
-
-*Complex* html tag without a name
-
-*Complex* html tag with name: 'five'
-
-**Result**
-
-``` shiny-text-output
-```
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyNCAyNCIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTE5IDYuNDEgMTcuNTkgNSAxMiAxMC41OSA2LjQxIDUgNSA2LjQxIDEwLjU5IDEyIDUgMTcuNTkgNi40MSAxOSAxMiAxMy40MSAxNy41OSAxOSAxOSAxNy41OSAxMy40MSAxMnoiIC8+PC9zdmc+)
 
 ### Source code
 
@@ -222,6 +166,11 @@ input\$bucket_list_group
 
 ``` shiny-text-output
 ```
+
+[Powered by ![Connect Cloud by
+Posit](https://cdn.connect.posit.cloud/assets/connect-cloud-reverse-v1.svg)](https://connect.posit.cloud/)
+
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyNCAyNCIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTE5IDYuNDEgMTcuNTkgNSAxMiAxMC41OSA2LjQxIDUgNSA2LjQxIDEwLjU5IDEyIDUgMTcuNTkgNi40MSAxOSAxMiAxMy40MSAxNy41OSAxOSAxOSAxNy41OSAxMy40MSAxMnoiIC8+PC9zdmc+)
 
 ### Source code
 

@@ -5,15 +5,37 @@
 This app demonstrates how to dynamically update a
 [`rank_list()`](https://rstudio.github.io/sortable/reference/rank_list.md)
 
-Select the data source
+## Modify a rank list
 
-mtcars iris
+Update rank list title
 
-Number of rows
+Change labels
 
-15 50 All
+Sort labels
 
-## Results
+Empty labels
+
+## Exercise
+
+Change the order
+
+a
+
+b
+
+c
+
+d
+
+e
+
+``` shiny-text-output
+```
+
+[Powered by ![Connect Cloud by
+Posit](https://cdn.connect.posit.cloud/assets/connect-cloud-reverse-v1.svg)](https://connect.posit.cloud/)
+
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyNCAyNCIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTE5IDYuNDEgMTcuNTkgNSAxMiAxMC41OSA2LjQxIDUgNSA2LjQxIDEwLjU5IDEyIDUgMTcuNTkgNi40MSAxOSAxMiAxMy40MSAxNy41OSAxOSAxOSAxNy41OSAxMy40MSAxMnoiIC8+PC9zdmc+)
 
 ## Full example
 
