@@ -3,6 +3,11 @@
 ## Enhancements
 
 * `bucket_list()` gains an `input_id` argument, so that bucket lists with the same `group_name` can each have their own input value. This defaults to `group_name`, so existing code is not affected. If bucket lists do overwrite each other's input value, there is now a warning in the R console and the browser console. #119
+* `bucket_list()` now keeps the `pull` and `put` elements of the `group` option. Previously these were ignored. Use these to copy items instead of moving them, or to limit the number of items in a rank list. See `?bucket_list` for an example.
+
+## Deprecations
+
+* The `group_put_max` argument of `bucket_list()` is deprecated. It never had any effect. Use the `put` element of the `group` option instead.
 
 ## Bug fixes
 
@@ -12,6 +17,7 @@
 * `update_rank_list()` now updates `labels` inside a `shiny` module, after calling `enable_modules()`.
 * `bucket_list()` now keeps the `class` set in `add_rank_list()`. Previously this was ignored. #115
 * `bucket_list()` now always sets its input value when the app starts. Previously this sometimes failed with the error "Shiny.setInputValue is not a function". #124
+* `onMove` can now return `false` to prevent a move in a `bucket_list()`. Previously the value was ignored, because `chain_js_events()` did not return the values of its functions.
 * The example app for `shiny` modules now works, and the example for `update_bucket_list()` finds its app.
 
 ## Documentation

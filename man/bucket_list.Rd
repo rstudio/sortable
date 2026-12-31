@@ -10,7 +10,7 @@ bucket_list(
   group_name,
   input_id = group_name,
   css_id = input_id,
-  group_put_max = rep(Inf, length(labels)),
+  group_put_max = NULL,
   options = sortable_options(),
   class = "default-sortable",
   orientation = c("horizontal", "vertical")
@@ -40,7 +40,9 @@ app. This defaults to the value of \code{input_id}, and will be appended to the
 value "bucket-list-container", to ensure the CSS id is unique for the
 container as well as the embedded rank lists.}
 
-\item{group_put_max}{Not yet implemented}
+\item{group_put_max}{Deprecated. This never had any effect. To limit the number
+of items in a rank list, use the \code{put} element of the \code{group} option. See
+the details section.}
 
 \item{options}{Options to be supplied to \link{sortable_js} object. See \link{sortable_options} for more details}
 
@@ -60,7 +62,18 @@ of items between the different lists.
 \details{
 The \code{options} apply to every rank list in the bucket list. To change the
 options of a single rank list, use the \code{options} argument of \link{add_rank_list},
-which takes precedence.  The \code{group} option is always set to \code{group_name}.
+which takes precedence.
+
+The name of the \code{group} option is always set to \code{group_name}, but you can use
+its \code{pull} and \code{put} elements to control how items move between the lists. For
+example, to limit a rank list to 3 items, use this in \link{add_rank_list}:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{options = sortable_options(
+  group = list(
+    put = htmlwidgets::JS("function(to) \{ return to.el.children.length < 3; \}")
+  )
+)
+}\if{html}{\out{</div>}}
 
 The \code{class} also applies to every rank list. If you set \code{class} in
 \link{add_rank_list}, it is added to the classes of that rank list.

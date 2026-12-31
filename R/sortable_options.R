@@ -88,7 +88,7 @@ is_sortable_options <- function(x) {
 #'   element
 #'
 #' @param onMove JS function called when an item is moved in a list or between
-#'   lists
+#'   lists. Return `false` to prevent the move
 #'
 #' @param onLoad JS function dispatched on the "next tick" after SortableJS has
 #'   initialized

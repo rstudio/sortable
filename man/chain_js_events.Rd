@@ -11,7 +11,10 @@ chain_js_events(...)
 }
 \value{
 A single JavaScript function that will call all methods provided with
-the event
+the event. This function returns \code{false} if any of the methods returns
+\code{false}, otherwise the first value that is not \code{undefined}. \code{SortableJS} uses
+this value for some events, e.g. \code{onMove} can return \code{false} to prevent a
+move.
 }
 \description{
 SortableJS does not have an event based system.  To be able to call multiple

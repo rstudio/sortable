@@ -32,6 +32,16 @@ is_add_rank_list <- function(x) {
 }
 
 
+# The group option is either a name, or a list with a name and the pull and put
+# elements. Set the name, but keep pull and put.
+set_group_name <- function(options, group_name) {
+  group <- if (is.list(options$group)) options$group else list()
+  group$name <- NULL
+  options$group <- c(list(name = group_name), group)
+  options
+}
+
+
 #' Create a bucket list.
 #'
 #' A bucket list can contain more than one [rank_list] and allows drag-and-drop
@@ -39,7 +49,19 @@ is_add_rank_list <- function(x) {
 #'
 #' The `options` apply to every rank list in the bucket list. To change the
 #' options of a single rank list, use the `options` argument of [add_rank_list],
-#' which takes precedence.  The `group` option is always set to `group_name`.
+#' which takes precedence.
+#'
+#' The name of the `group` option is always set to `group_name`, but you can use
+#' its `pull` and `put` elements to control how items move between the lists. For
+#' example, to limit a rank list to 3 items, use this in [add_rank_list]:
+#'
+#' ```r
+#' options = sortable_options(
+#'   group = list(
+#'     put = htmlwidgets::JS("function(to) { return to.el.children.length < 3; }")
+#'   )
+#' )
+#' ```
 #'
 #' The `class` also applies to every rank list. If you set `class` in
 #' [add_rank_list], it is added to the classes of that rank list.
@@ -67,7 +89,9 @@ is_add_rank_list <- function(x) {
 #'   `group_name`, set a different `input_id` for each, otherwise they overwrite
 #'   each other's value.
 #'
-#' @param group_put_max Not yet implemented
+#' @param group_put_max Deprecated. This never had any effect. To limit the number
+#'   of items in a rank list, use the `put` element of the `group` option. See
+#'   the details section.
 #'
 #' @param orientation Either `horizontal` or `vertical`, and specifies the
 #'   layout of the components on the page.
@@ -97,7 +121,7 @@ bucket_list <- function(
   group_name,
   input_id = group_name,
   css_id = input_id,
-  group_put_max = rep(Inf, length(labels)),
+  group_put_max = NULL,
   options = sortable_options(),
   class = "default-sortable",
   orientation = c("horizontal", "vertical")
@@ -105,6 +129,13 @@ bucket_list <- function(
 
   assert_that(is_header(header))
   if (isTRUE(is.na(header))) header <- NULL
+
+  if (!is.null(group_put_max)) {
+    .Deprecated(msg = paste(
+      "The `group_put_max` argument of bucket_list() is deprecated, and has no effect.",
+      "Use the `put` element of the `group` option instead. See ?bucket_list for an example."
+    ))
+  }
 
   assert_that(is_sortable_options(options))
   if (missing(group_name) || is.null(group_name)) {
@@ -133,13 +164,16 @@ bucket_list <- function(
       dot$css_id <- increment_rank_list()
     }
 
-    # options in add_rank_list() override those in bucket_list(), but the group
-    # is always set by group_name
+    # options in add_rank_list() override those in bucket_list(), but the name of
+    # the group is always set by group_name
+    options <- set_group_name(options, group_name)
     if (!is.null(dot$options)) {
       assert_that(is_sortable_options(dot$options))
-      options <- modifyList(options, dot$options)
+      options <- modifyList(options, set_group_name(dot$options, group_name))
     }
-    dot$options <- modifyList(options, sortable_options(group = group_name))
+    # without pull and put, use only the name
+    if (length(options$group) == 1) options$group <- group_name
+    dot$options <- options
     dot$class <- paste(c(class, paste0("column_", i), dot$class), collapse = " ")
     dot
   })

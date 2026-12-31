@@ -155,7 +155,10 @@ to_json_array <- function(x) {
 #'
 #' @param ... JavaScript functions defined by [htmlwidgets::JS]
 #' @return A single JavaScript function that will call all methods provided with
-#'   the event
+#'   the event. This function returns `false` if any of the methods returns
+#'   `false`, otherwise the first value that is not `undefined`. `SortableJS` uses
+#'   this value for some events, e.g. `onMove` can return `false` to prevent a
+#'   move.
 #' @export
 #' @family JavaScript functions
 chain_js_events <- function(...) {
@@ -171,16 +174,23 @@ chain_js_events <- function(...) {
   js_text <- collapse(
     # do not provide arguments to avoid confusion
     "function() {",
+    # a specific name, to not hide a variable used in one of the fns
+    "  var sortable_chain_values = [];",
+    "",
     # call fns with all arguments supplied to outer func
     # some event methods have more than one argument (most have 1).
     collapse(
       "  try {",
-      rep("    (%s).apply(this, arguments);", length(fns)),
+      rep("    sortable_chain_values.push((%s).apply(this, arguments));", length(fns)),
       "  } catch(e) {",
       "    if (window.console && window.console.error) window.console.error(e);",
       "  }",
       collapse = "\n\n"
     ),
+    "",
+    # SortableJS uses the value of some events, e.g. false in onMove prevents a move
+    "  if (sortable_chain_values.includes(false)) return false;",
+    "  return sortable_chain_values.find(function(x) { return x !== undefined; });",
     "}"
   )
 
