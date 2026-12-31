@@ -42,6 +42,8 @@ sortable_js <- function(
     width = width,
     height = height,
     package = "sortable",
+    # The widget has no size, and Quarto fails if it tries to scale it as a figure
+    sizingPolicy = htmlwidgets::sizingPolicy(knitr.figure = FALSE),
     elementId = elementId, # nolint
     preRenderHook = if (is.null(preRenderHook)) keep_widget else preRenderHook # nolint
   )

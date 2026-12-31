@@ -326,7 +326,8 @@ drag_item <- function(app, from, to) {
   center <- function(id) {
     unlist(app$get_js(sprintf(
       "(() => {
-        const box = document.querySelector('#%s .rank-list-item').getBoundingClientRect();
+        const list = document.getElementById('%s');
+        const box = (list.querySelector('.rank-list-item') || list).getBoundingClientRect();
         return [box.x + box.width / 2, box.y + box.height / 2];
       })()",
       id
@@ -396,4 +397,45 @@ test_that("onMove can prevent a move in a bucket_list()", {
 
   drag_item(app, "move_from", "allowed")
   expect_setequal(app$get_value(input = "allowed"), c("f", "w"))
+})
+
+test_that("the dynamic bucket list app keeps and restores items", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("shinytest2")
+
+  app_dir <- withr::local_tempdir()
+  file.copy(
+    system.file("examples/example_bucket_list_dynamic.R", package = "sortable"),
+    file.path(app_dir, "app.R")
+  )
+  app <- shinytest2::AppDriver$new(app_dir)
+  withr::defer(app$stop())
+  ranks <- function() app$get_value(input = "ranks")
+
+  expect_equal(
+    ranks(),
+    list(items = c("a", "b", "c", "d"), list_1 = character(0), list_2 = character(0))
+  )
+
+  drag_item(app, "items", "list_1")
+  drag_item(app, "items", "list_2")
+  moved <- list(items = c("c", "d"), list_1 = "a", list_2 = "b")
+  expect_equal(ranks(), moved)
+
+  # more lists: items stay where they are
+  app$set_inputs(n = 3)
+  app$wait_for_idle()
+  expect_equal(ranks(), c(moved, list(list_3 = character(0))))
+
+  # a new session restores the lists and the items
+  new_session <- shinytest2::AppDriver$new(app$get_url())
+  withr::defer(new_session$stop())
+  expect_equal(new_session$get_value(input = "n"), 3)
+  expect_equal(new_session$get_value(input = "ranks"), c(moved, list(list_3 = character(0))))
+
+  # fewer lists: items of a removed list go back to the first list
+  app$set_inputs(n = 1)
+  app$wait_for_idle()
+  expect_equal(ranks(), list(items = c("c", "d", "b"), list_1 = "a"))
 })

@@ -24,7 +24,8 @@ where you want the header to be empty - to do this use \code{header = NULL} or
 \code{header = NA}.}
 
 \item{...}{One or more specifications for a rank list, and must be defined by
-\link{add_rank_list}.}
+\link{add_rank_list}. To use a list of these, e.g. if the number of rank lists is
+dynamic, use \verb{!!!}. For example, \code{bucket_list(NULL, !!!my_rank_lists)}.}
 
 \item{group_name}{Passed to \code{SortableJS} as the group name. Items can be
 dragged between bucket lists which share the same group name.}

@@ -48,3 +48,20 @@ knitr::read_chunk(
 
 ```{r update-rank-list-app, eval=FALSE}
 ```
+
+
+## A dynamic number of rank lists
+
+To change the number of rank lists in a `bucket_list()`, create the bucket list inside `renderUI()`.  Make a list of `add_rank_list()` specifications, and pass this to `bucket_list()` with `!!!`.
+
+This app also saves the items every time they change, and restores them when the app starts again.
+
+```{r echo=FALSE, cache=FALSE}
+knitr::read_chunk(
+  system.file("examples/example_bucket_list_dynamic.R", package = "sortable")
+)
+```
+
+
+```{r example-bucket-list-dynamic, eval=FALSE}
+```

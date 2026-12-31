@@ -49,7 +49,8 @@ as_label_tags <- function(labels) {
 #'   `list(id1 = "Text", id2 = "Text")`. Otherwise the input value stays the same
 #'   if you swap these labels, and Shiny doesn't detect the change.
 #'
-#' @param text Text to appear at top of list.
+#' @param text Text to appear at top of list. This can also be an html tag
+#'   element, e.g. [shiny::textInput()].
 #'
 #' @param css_id This is the css id to use, and must be unique in your shiny
 #'   app. This defaults to the value of `input_id`, and will be appended to the
@@ -108,7 +109,9 @@ rank_list <- function(
     sortable_js_set_empty_class(css_id)
   )
 
-  title_tag <- if (!is.null(text) && nchar(text) > 0) {
+  # the title can be a html tag, so as.character() converts it to html
+  has_title <- length(text) > 0 && !identical(as.character(text), "")
+  title_tag <- if (has_title) {
     tags$p(class = "rank-list-title", text)
   } else {
     NULL
@@ -148,6 +151,7 @@ dropNulls <- function(x) {
 #'
 #'
 #' @inheritParams rank_list
+#' @param text Text to appear at top of list.
 #' @param session The `session` object passed to function given to
 #'   `shinyServer`.
 #' @seealso [rank_list]

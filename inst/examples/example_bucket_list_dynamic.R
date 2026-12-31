@@ -1,0 +1,60 @@
+## ---- example-bucket-list-dynamic ---------------------------------------
+## Example shiny app with a dynamic number of rank lists, that restores the
+## items when the app starts again
+
+library(shiny)
+library(sortable)
+
+# This file is deleted when R closes, and shared by everyone who uses the app.
+# In your own app, use permanent storage, and save the items for each user.
+ranks_file <- file.path(tempdir(), "ranks.rds")
+
+load_ranks <- function() {
+  if (file.exists(ranks_file)) {
+    readRDS(ranks_file)
+  } else {
+    list(items = c("a", "b", "c", "d"), list_1 = NULL, list_2 = NULL)
+  }
+}
+
+# The ui is a function, so that each new session loads the saved lists
+ui <- function(request) {
+  fluidPage(
+    numericInput("n", "Number of lists", value = length(load_ranks()) - 1, min = 1),
+    uiOutput("bucket_list"),
+    verbatimTextOutput("results")
+  )
+}
+
+server <- function(input, output, session) {
+
+  output$bucket_list <- renderUI({
+    req(input$n >= 1)
+    list_ids <- paste0("list_", seq_len(input$n))
+
+    # Keep the current items. If a list is removed, move its items to the first list.
+    ranks <- isolate(input$ranks)
+    if (is.null(ranks)) ranks <- load_ranks()
+    removed <- setdiff(names(ranks), c("items", list_ids))
+    items <- c(ranks$items, unlist(ranks[removed], use.names = FALSE))
+
+    rank_lists <- lapply(list_ids, function(id) {
+      add_rank_list(text = id, labels = ranks[[id]], input_id = id)
+    })
+
+    bucket_list(
+      header = "Drag the items to any of the lists",
+      group_name = "ranks",
+      orientation = "horizontal",
+      add_rank_list(text = "Drag from here", labels = items, input_id = "items"),
+      # Use !!! to pass a list of rank lists
+      !!!rank_lists
+    )
+  })
+
+  observeEvent(input$ranks, saveRDS(input$ranks, ranks_file))
+
+  output$results <- renderPrint(str(input$ranks))
+}
+
+shinyApp(ui, server)
