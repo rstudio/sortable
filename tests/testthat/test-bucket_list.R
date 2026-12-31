@@ -125,3 +125,155 @@ test_that("bucket_list() sets its input if it loads before Shiny is ready", {
   logs <- app$get_logs()
   expect_no_match(logs$message, "setInputValue is not a function")
 })
+
+test_that("bucket_list() uses group_name for the input and css id by default", {
+  add <- add_rank_list(text = "From", labels = "a", input_id = "from")
+  render <- function(...) {
+    as.character(htmltools::renderTags(bucket_list(header = NULL, add, ...))$html)
+  }
+
+  for (html in list(
+    render(group_name = "grp"),
+    render(group_name = "grp", input_id = NULL)
+  )) {
+    expect_match(html, 'id="bucket-list-grp"', fixed = TRUE)
+    expect_match(html, "grp:sortablejs.bucket_list", fixed = TRUE)
+  }
+})
+
+test_that("bucket_list() input_id sets the input and css id, but not the group", {
+  add <- add_rank_list(text = "From", labels = "a", input_id = "from")
+  render <- function(...) {
+    z <- bucket_list(header = NULL, add, group_name = "grp", input_id = "input", ...)
+    as.character(htmltools::renderTags(z)$html)
+  }
+
+  html <- render()
+  expect_match(html, 'id="bucket-list-input"', fixed = TRUE)
+  expect_match(html, "input:sortablejs.bucket_list", fixed = TRUE)
+  expect_match(html, '"group":"grp"', fixed = TRUE)
+
+  html <- render(css_id = "css")
+  expect_match(html, 'id="bucket-list-css"', fixed = TRUE)
+  expect_match(html, "input:sortablejs.bucket_list", fixed = TRUE)
+})
+
+test_that("bucket_list() checks input_id", {
+  add <- add_rank_list(text = "From", labels = "a", input_id = "from")
+  expect_error(
+    bucket_list(header = NULL, add, group_name = "grp", input_id = 1),
+    "input_id is not a string"
+  )
+})
+
+test_that("bucket lists in the same group can have separate inputs", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("shinytest2")
+
+  app <- shinytest2::AppDriver$new(test_path("apps", "bucket_list_group"))
+  withr::defer(app$stop())
+
+  expect_equal(app$get_value(input = "bucket_1"), list(rank_1 = c("a", "b")))
+  expect_equal(app$get_value(input = "bucket_2"), list(rank_2 = "c"))
+
+  app$click("update", wait_ = FALSE)
+  app$wait_for_idle()
+  expect_equal(
+    app$get_text(".bucket-list-header"),
+    c("Header 1", "New header", "Header 3", "Header 4")
+  )
+})
+
+test_that("bucket lists that share an input give one warning in each console", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("shinytest2")
+
+  app <- shinytest2::AppDriver$new(test_path("apps", "bucket_list_group"))
+  withr::defer(app$stop())
+  app$click("render", wait_ = FALSE)
+  app$wait_for_idle()
+
+  logs <- app$get_logs()
+  is_warning <- grepl("Duplicate bucket_list() input", logs$message, fixed = TRUE)
+  browser <- logs$message[is_warning & logs$location == "chromote"]
+  r <- logs$message[is_warning & logs$location == "shiny"]
+
+  expect_length(browser, 1)
+  expect_match(browser, '"duplicate" is set by', fixed = TRUE)
+  expect_match(browser, "(1) rank_3; (2) rank_4", fixed = TRUE)
+  expect_length(r, 1)
+  expect_match(r, "input$duplicate is set by", fixed = TRUE)
+  expect_match(r, "(1) rank_3; (2) rank_4", fixed = TRUE)
+  # the containers have unique ids, so shiny must not find duplicates
+  expect_no_match(logs$message, "Duplicate input ID", fixed = TRUE)
+})
+
+# the format of the value that the browser sends for one input
+duplicate <- function(input, lists = list("from1, to1", "from2, to2")) {
+  list(input = input, lists = lists)
+}
+
+test_that("warn_duplicate_input() names the input and the rank lists", {
+  withr::defer(sortable_env$duplicate_inputs <- NULL)
+  sortable_env$duplicate_inputs <- NULL
+
+  expect_warning(
+    warn_duplicate_input(list(duplicate("one"))),
+    "Duplicate bucket_list() input: input$one is set by",
+    fixed = TRUE
+  )
+  expect_warning(
+    warn_duplicate_input(list(duplicate("two"))),
+    "(1) from1, to1; (2) from2, to2.",
+    fixed = TRUE
+  )
+  # not a valid name after $
+  expect_warning(
+    warn_duplicate_input(list(duplicate("mod-one"))),
+    'input[["mod-one"]] is set by',
+    fixed = TRUE
+  )
+})
+
+test_that("warn_duplicate_input() warns once for each input", {
+  withr::defer(sortable_env$duplicate_inputs <- NULL)
+  sortable_env$duplicate_inputs <- NULL
+  one <- duplicate("one")
+  two <- duplicate("two")
+
+  expect_warning(warn_duplicate_input(list(one)), "input$one", fixed = TRUE)
+  expect_no_warning(warn_duplicate_input(list(one)))
+  # the browser sends all duplicates so far
+  expect_warning(warn_duplicate_input(list(one, two)), "input$two", fixed = TRUE)
+  expect_no_warning(warn_duplicate_input(list(one, two)))
+})
+
+test_that("warn_duplicate_input() does not trust values from the browser", {
+  withr::defer(sortable_env$duplicate_inputs <- NULL)
+  sortable_env$duplicate_inputs <- NULL
+
+  for (bad in list(NULL, "a", 1, list(1, "a", NULL), list(duplicate(1)),
+                   list(duplicate(list("a"))), list(duplicate(c("a", "b"))))) {
+    expect_no_warning(warn_duplicate_input(bad))
+  }
+
+  # line breaks are escaped, so that they can't add lines to the log
+  get_message <- function(...) {
+    conditionMessage(expect_warning(warn_duplicate_input(list(duplicate(...)))))
+  }
+  message <- get_message("a\nb")
+  expect_no_match(message, "\n", fixed = TRUE)
+  message <- get_message("a", list("c\nd", 1, NULL))
+  expect_no_match(message, "\n", fixed = TRUE)
+  # long values are cut
+  long <- strrep("x", 1e5)
+  message <- get_message(long, rep(list(long), 100))
+  expect_lt(nchar(message), 1000)
+
+  # there is a limit to the number of warnings
+  suppressWarnings(warn_duplicate_input(lapply(paste0("id", 1:100), duplicate)))
+  expect_length(sortable_env$duplicate_inputs, 20)
+  expect_no_warning(warn_duplicate_input(list(duplicate("another"))))
+})

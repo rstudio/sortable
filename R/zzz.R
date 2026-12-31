@@ -29,6 +29,15 @@
       ret
     }
   )
+
+  shiny::registerInputHandler(
+    force = TRUE,
+    "sortablejs.duplicate_input",
+    function(val, shinysession, name) {
+      warn_duplicate_input(val)
+      NULL
+    }
+  )
 }
 
 .onAttach <- function(libname, pkgname) {

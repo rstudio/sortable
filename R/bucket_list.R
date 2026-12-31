@@ -58,9 +58,14 @@ is_add_rank_list <- function(x) {
 #' @param class A css class applied to the bucket list and rank lists.  This can
 #'   be used to define custom styling.
 #'
-#' @param group_name Passed to `SortableJS` as the group name. Also the input
-#'   value set in Shiny. (`input[[group_name]]`). Items can be dragged between
-#'   bucket lists which share the same group name.
+#' @param group_name Passed to `SortableJS` as the group name. Items can be
+#'   dragged between bucket lists which share the same group name.
+#'
+#' @param input_id The name of the Shiny input that contains the values of all
+#'   the rank lists in this bucket list (`input[[input_id]]`). This defaults to
+#'   the value of `group_name`. If more than one bucket list has the same
+#'   `group_name`, set a different `input_id` for each, otherwise they overwrite
+#'   each other's value.
 #'
 #' @param group_put_max Not yet implemented
 #'
@@ -68,7 +73,7 @@ is_add_rank_list <- function(x) {
 #'   layout of the components on the page.
 #'
 #' @param css_id This is the css id to use, and must be unique in your shiny
-#'   app. This defaults to the value of `group_id`, and will be appended to the
+#'   app. This defaults to the value of `input_id`, and will be appended to the
 #'   value "bucket-list-container", to ensure the CSS id is unique for the
 #'   container as well as the embedded rank lists.
 #'
@@ -90,7 +95,8 @@ bucket_list <- function(
   header = NULL,
   ...,
   group_name,
-  css_id = group_name,
+  input_id = group_name,
+  css_id = input_id,
   group_put_max = rep(Inf, length(labels)),
   options = sortable_options(),
   class = "default-sortable",
@@ -104,6 +110,8 @@ bucket_list <- function(
   if (missing(group_name) || is.null(group_name)) {
     group_name <- increment_bucket_group()
   }
+  assert_that(is_input_id(input_id))
+  if (is.null(input_id)) input_id <- group_name
 
   orientation <- match.arg(orientation)
 
@@ -139,7 +147,7 @@ bucket_list <- function(
   css_ids <- vapply(dots, function(dot) dot$css_id, character(1))
   input_ids <- vapply(dots, function(dot) dot$input_id, character(1))
 
-  set_bucket <- sortable_js_capture_bucket_input(group_name, input_ids, css_ids)
+  set_bucket <- sortable_js_capture_bucket_input(input_id, input_ids, css_ids)
   display_empty_class <- sortable_js_set_empty_class(css_ids)
 
   dots <- lapply(dots, function(dot) {
@@ -163,6 +171,8 @@ bucket_list <- function(
     tags$div(
       class = paste("bucket-list-container", class),
       id = as_bucket_list_id(css_id),
+      "data-bucket-input-id" = input_id,
+      "data-bucket-rank-lists" = paste(input_ids, collapse = ", "),
       title_tag,
       tags$div(
         class = paste(class, "bucket-list",
