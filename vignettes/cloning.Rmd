@@ -48,6 +48,33 @@ sortable_js(
 ```
 
 
+You can use the same options in `rank_list()`.  In this example, you can drag items from the first list to the second list more than once.  The first list always keeps its items:
+
+```{r, eval=FALSE}
+rank_list(
+  text = "Drag from here",
+  labels = c("A", "B", "C"),
+  input_id = "clone_from",
+  options = sortable_options(
+    group = list(
+      name = "clone_group",
+      pull = "clone",
+      put = FALSE
+    )
+  )
+)
+
+rank_list(
+  text = "To here",
+  labels = NULL,
+  input_id = "clone_to",
+  options = sortable_options(group = "clone_group")
+)
+```
+
+To do this in a `bucket_list()`, use these `options` in `add_rank_list()`.  You don't need the `name`, since `bucket_list()` sets this for you.
+
+
 ### Removing an element
 
 To remove an element from the dropped list, one option is to create a "bin" area by using the JavaScript code:

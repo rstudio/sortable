@@ -75,7 +75,8 @@ set_group_name <- function(options, group_name) {
 #'   `header = NA`.
 #'
 #' @param ... One or more specifications for a rank list, and must be defined by
-#'   [add_rank_list].
+#'   [add_rank_list]. To use a list of these, e.g. if the number of rank lists is
+#'   dynamic, use `!!!`. For example, `bucket_list(NULL, !!!my_rank_lists)`.
 #'
 #' @param class A css class applied to the bucket list and rank lists.  This can
 #'   be used to define custom styling.

@@ -19,12 +19,16 @@
 * `bucket_list()` now always sets its input value when the app starts. Previously this sometimes failed with the error "Shiny.setInputValue is not a function". #124
 * `onMove` can now return `false` to prevent a move in a `bucket_list()`. Previously the value was ignored, because `chain_js_events()` did not return the values of its functions.
 * `sortable_js()`, `rank_list()` and `bucket_list()` now work if you use an app object in `shinytest2`, and the app doesn't load `sortable`. #123
+* The `text` of `rank_list()` and `add_rank_list()` can again be an html tag, e.g. `shiny::textInput()`. This stopped working in R 4.3. #105
+* You can now use `rank_list()`, `bucket_list()` and `sortable_js()` in Quarto documents. Previously the document did not render. #117
 * The example app for `shiny` modules now works, and the example for `update_bucket_list()` finds its app.
 
 ## Documentation
 
 * New vignette on linking independent rank lists with a shared group. #51
 * The help for `rank_list()` and `sortable_js_capture_input()` explains how to detect changes if items have the same text. #121
+* The cloning vignette explains how to clone items in `rank_list()` and `bucket_list()`. #107
+* The vignette on updating a rank list has a new example, with a dynamic number of rank lists that are restored when the app starts. #52, #101
 
 ## Updates
 

@@ -7,7 +7,8 @@
 add_rank_list(text, labels = NULL, input_id = NULL, css_id = input_id, ...)
 }
 \arguments{
-\item{text}{Text to appear at top of list.}
+\item{text}{Text to appear at top of list. This can also be an html tag
+element, e.g. \code{\link[shiny:textInput]{shiny::textInput()}}.}
 
 \item{labels}{A character vector with the text to display inside the widget.
 This can also be a list of html tag elements.  The text content of each

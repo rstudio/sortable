@@ -81,3 +81,9 @@ test_that("widgets work in a shiny app object that doesn't load sortable", {
   expect_equal(app$get_value(input = "ranks"), c("a", "b"))
   expect_equal(app$get_value(input = "items"), c("c", "d"))
 })
+
+test_that("sortable_js is not a figure", {
+  # Quarto scales figures by their height and width, but these are zero, so this
+  # stopped documents from rendering
+  expect_false(sortable_js("id")$sizingPolicy$knitr$figure)
+})
