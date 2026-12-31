@@ -8,7 +8,8 @@ bucket_list(
   header = NULL,
   ...,
   group_name,
-  css_id = group_name,
+  input_id = group_name,
+  css_id = input_id,
   group_put_max = rep(Inf, length(labels)),
   options = sortable_options(),
   class = "default-sortable",
@@ -25,12 +26,17 @@ where you want the header to be empty - to do this use \code{header = NULL} or
 \item{...}{One or more specifications for a rank list, and must be defined by
 \link{add_rank_list}.}
 
-\item{group_name}{Passed to \code{SortableJS} as the group name. Also the input
-value set in Shiny. (\code{input[[group_name]]}). Items can be dragged between
-bucket lists which share the same group name.}
+\item{group_name}{Passed to \code{SortableJS} as the group name. Items can be
+dragged between bucket lists which share the same group name.}
+
+\item{input_id}{The name of the Shiny input that contains the values of all
+the rank lists in this bucket list (\code{input[[input_id]]}). This defaults to
+the value of \code{group_name}. If more than one bucket list has the same
+\code{group_name}, set a different \code{input_id} for each, otherwise they overwrite
+each other's value.}
 
 \item{css_id}{This is the css id to use, and must be unique in your shiny
-app. This defaults to the value of \code{group_id}, and will be appended to the
+app. This defaults to the value of \code{input_id}, and will be appended to the
 value "bucket-list-container", to ensure the CSS id is unique for the
 container as well as the embedded rank lists.}
 

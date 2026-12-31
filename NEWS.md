@@ -1,5 +1,9 @@
 # sortable (development version)
 
+## Enhancements
+
+* `bucket_list()` gains an `input_id` argument, so that bucket lists with the same `group_name` can each have their own input value. This defaults to `group_name`, so existing code is not affected. If bucket lists do overwrite each other's input value, there is now a warning in the R console and the browser console. #119
+
 ## Bug fixes
 
 * The startup message can now be suppressed with `suppressPackageStartupMessages()`.

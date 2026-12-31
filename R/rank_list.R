@@ -177,6 +177,9 @@ update_rank_list <- function(css_id, text = NULL, labels = NULL,
 #' instead.
 #'
 #' @inheritParams bucket_list
+#' @param css_id The `css_id` of the bucket list to update. Unless you set
+#'   `css_id` in [bucket_list()], this is the `input_id`, which defaults to the
+#'   `group_name`.
 #' @param session The `session` object passed to function given to
 #'   `shinyServer`.
 #' @seealso [bucket_list], [update_rank_list]

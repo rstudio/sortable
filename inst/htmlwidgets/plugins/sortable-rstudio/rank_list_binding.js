@@ -54,6 +54,44 @@ Shiny.inputBindings.register(ranklistBinding);
 
 var bucketlistBinding = new Shiny.InputBinding();
 
+// Bucket lists with the same input overwrite each other's value. Warn once for
+// each input, since this is easy to miss if they share a group_name.
+var bucketlistDuplicates = new Map();
+
+// The attribute is not called data-input-id, since shiny uses that instead of the
+// id of the element.
+function warnDuplicateBucketInput(el) {
+  const input = $(el).attr("data-bucket-input-id");
+  const same = $(".bucket-list-container").filter(function() {
+    return $(this).attr("data-bucket-input-id") === input;
+  });
+  if (input === undefined || same.length < 2 || bucketlistDuplicates.has(input)) {
+    return;
+  }
+  // the input_id of each rank list, to help find the bucket_list() in the code
+  const lists = same.toArray().map(x => $(x).attr("data-bucket-rank-lists"));
+  bucketlistDuplicates.set(input, lists);
+  console.warn(
+    'Duplicate bucket_list() input: "' + input + '" is set by more than one ' +
+    "bucket_list(), so they overwrite each other's value. The bucket lists " +
+    "contain these rank lists: " +
+    lists.map((x, i) => "(" + (i + 1) + ") " + x).join("; ") + ". " +
+    "Set a different `input_id` in each bucket_list(). You can still drag items " +
+    "between them if they have the same `group_name`."
+  );
+
+  // Also warn in the R console. Send all the inputs so far, since Shiny only
+  // keeps the last value if there is more than one at the same time.
+  const duplicates = Array.from(
+    bucketlistDuplicates, ([input, lists]) => ({input: input, lists: lists})
+  );
+  Shiny.initializedPromise.then(() => {
+    Shiny.setInputValue(
+      ".sortable_duplicate_input:sortablejs.duplicate_input", duplicates
+    );
+  });
+}
+
 $.extend(bucketlistBinding, {
 
   find: function(scope) {
@@ -62,7 +100,9 @@ $.extend(bucketlistBinding, {
   },
 
   // this method will be called on initialization
-  initialize: function(el){ },
+  initialize: function(el){
+    warnDuplicateBucketInput(el);
+  },
 
   // this method will also be called on initialisation (to pass the intial state to input$...)
   // and each time when the callback is triggered via the event bound in subscribe
