@@ -151,7 +151,8 @@ sortable_options(
 
 - onMove:
 
-  JS function called when an item is moved in a list or between lists
+  JS function called when an item is moved in a list or between lists.
+  Return `false` to prevent the move
 
 - onLoad:
 

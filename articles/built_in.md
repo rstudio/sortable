@@ -27,9 +27,9 @@ list. The app demonstrates three types of drag-and-drop behaviour:
 
 ## Default, multi-drag and swapping behaviour
 
-- [Default](_w_fbeb28534f0c476fa275737deeb94d3f/#tab-9175-1)
-- [Multi-drag](_w_fbeb28534f0c476fa275737deeb94d3f/#tab-9175-2)
-- [Swap](_w_fbeb28534f0c476fa275737deeb94d3f/#tab-9175-3)
+- [Default](_w_9f127ba33b8a4bf08a7a99e4ce05d2df/#tab-6933-1)
+- [Multi-drag](_w_9f127ba33b8a4bf08a7a99e4ce05d2df/#tab-6933-2)
+- [Swap](_w_9f127ba33b8a4bf08a7a99e4ce05d2df/#tab-6933-3)
 
 **Exercise**
 
@@ -308,3 +308,37 @@ server <- function(input, output, session) {
 
 shinyApp(ui, server)
 ```
+
+### Limit the number of items
+
+To control which items a rank list accepts, set the `put` element of the
+`group` option. This can be a JavaScript function that returns `true` if
+the list accepts the item. For example, this list accepts at most 3
+items:
+
+``` r
+
+bucket_list(
+  header = "Choose your favourites",
+  group_name = "favourites",
+  add_rank_list(
+    text = "Drag from here",
+    labels = c("a", "b", "c", "d", "e"),
+    input_id = "all_items"
+  ),
+  add_rank_list(
+    text = "Up to 3 items",
+    labels = NULL,
+    input_id = "top_3",
+    options = sortable_options(
+      group = list(
+        put = htmlwidgets::JS("function(to) { return to.el.children.length < 3; }")
+      )
+    )
+  )
+)
+```
+
+You don’t have to give the group a name, since this is always the
+`group_name` of the
+[`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md).

@@ -305,6 +305,36 @@ from one bucket to another.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
 </div>
+<div class="section level3">
+<h3 id="limit-the-number-of-items">Limit the number of items<a class="anchor" aria-label="anchor" href="#limit-the-number-of-items"></a>
+</h3>
+<p>To control which items a rank list accepts, set the <code>put</code>
+element of the <code>group</code> option. This can be a JavaScript
+function that returns <code>true</code> if the list accepts the item.
+For example, this list accepts at most 3 items:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/bucket_list.html">bucket_list</a></span><span class="op">(</span></span>
+<span>  header <span class="op">=</span> <span class="st">"Choose your favourites"</span>,</span>
+<span>  group_name <span class="op">=</span> <span class="st">"favourites"</span>,</span>
+<span>  <span class="fu"><a href="../reference/add_rank_list.html">add_rank_list</a></span><span class="op">(</span></span>
+<span>    text <span class="op">=</span> <span class="st">"Drag from here"</span>,</span>
+<span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>, <span class="st">"d"</span>, <span class="st">"e"</span><span class="op">)</span>,</span>
+<span>    input_id <span class="op">=</span> <span class="st">"all_items"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../reference/add_rank_list.html">add_rank_list</a></span><span class="op">(</span></span>
+<span>    text <span class="op">=</span> <span class="st">"Up to 3 items"</span>,</span>
+<span>    labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    input_id <span class="op">=</span> <span class="st">"top_3"</span>,</span>
+<span>    options <span class="op">=</span> <span class="fu"><a href="../reference/sortable_options.html">sortable_options</a></span><span class="op">(</span></span>
+<span>      group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>        put <span class="op">=</span> <span class="fu">htmlwidgets</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/htmlwidgets/man/JS.html" class="external-link">JS</a></span><span class="op">(</span><span class="st">"function(to) { return to.el.children.length &lt; 3; }"</span><span class="op">)</span></span>
+<span>      <span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>You don’t have to give the group a name, since this is always the
+<code>group_name</code> of the <code><a href="../reference/bucket_list.html">bucket_list()</a></code>.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

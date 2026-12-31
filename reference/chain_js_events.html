@@ -63,7 +63,10 @@ one after another.</p>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A single JavaScript function that will call all methods provided with
-the event</p>
+the event. This function returns <code>false</code> if any of the methods returns
+<code>false</code>, otherwise the first value that is not <code>undefined</code>. <code>SortableJS</code> uses
+this value for some events, e.g. <code>onMove</code> can return <code>false</code> to prevent a
+move.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

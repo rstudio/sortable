@@ -11,6 +11,19 @@
   overwrite each other’s input value, there is now a warning in the R
   console and the browser console.
   [\#119](https://github.com/rstudio/sortable/issues/119)
+- [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md)
+  now keeps the `pull` and `put` elements of the `group` option.
+  Previously these were ignored. Use these to copy items instead of
+  moving them, or to limit the number of items in a rank list. See
+  [`?bucket_list`](https://rstudio.github.io/sortable/reference/bucket_list.md)
+  for an example.
+
+### Deprecations
+
+- The `group_put_max` argument of
+  [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md)
+  is deprecated. It never had any effect. Use the `put` element of the
+  `group` option instead.
 
 ### Bug fixes
 
@@ -36,6 +49,11 @@
   now always sets its input value when the app starts. Previously this
   sometimes failed with the error “Shiny.setInputValue is not a
   function”. [\#124](https://github.com/rstudio/sortable/issues/124)
+- `onMove` can now return `false` to prevent a move in a
+  [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md).
+  Previously the value was ignored, because
+  [`chain_js_events()`](https://rstudio.github.io/sortable/reference/chain_js_events.md)
+  did not return the values of its functions.
 - The example app for `shiny` modules now works, and the example for
   [`update_bucket_list()`](https://rstudio.github.io/sortable/reference/update_bucket_list.md)
   finds its app.

@@ -42,6 +42,12 @@
 <h3 id="enhancements-development-version">Enhancements<a class="anchor" aria-label="anchor" href="#enhancements-development-version"></a></h3>
 <ul><li>
 <code><a href="../reference/bucket_list.html">bucket_list()</a></code> gains an <code>input_id</code> argument, so that bucket lists with the same <code>group_name</code> can each have their own input value. This defaults to <code>group_name</code>, so existing code is not affected. If bucket lists do overwrite each other’s input value, there is now a warning in the R console and the browser console. <a href="https://github.com/rstudio/sortable/issues/119" class="external-link">#119</a></li>
+<li>
+<code><a href="../reference/bucket_list.html">bucket_list()</a></code> now keeps the <code>pull</code> and <code>put</code> elements of the <code>group</code> option. Previously these were ignored. Use these to copy items instead of moving them, or to limit the number of items in a rank list. See <code><a href="../reference/bucket_list.html">?bucket_list</a></code> for an example.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="deprecations-development-version">Deprecations<a class="anchor" aria-label="anchor" href="#deprecations-development-version"></a></h3>
+<ul><li>The <code>group_put_max</code> argument of <code><a href="../reference/bucket_list.html">bucket_list()</a></code> is deprecated. It never had any effect. Use the <code>put</code> element of the <code>group</code> option instead.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
@@ -56,6 +62,8 @@
 <code><a href="../reference/bucket_list.html">bucket_list()</a></code> now keeps the <code>class</code> set in <code><a href="../reference/add_rank_list.html">add_rank_list()</a></code>. Previously this was ignored. <a href="https://github.com/rstudio/sortable/issues/115" class="external-link">#115</a></li>
 <li>
 <code><a href="../reference/bucket_list.html">bucket_list()</a></code> now always sets its input value when the app starts. Previously this sometimes failed with the error “Shiny.setInputValue is not a function”. <a href="https://github.com/rstudio/sortable/issues/124" class="external-link">#124</a></li>
+<li>
+<code>onMove</code> can now return <code>false</code> to prevent a move in a <code><a href="../reference/bucket_list.html">bucket_list()</a></code>. Previously the value was ignored, because <code><a href="../reference/chain_js_events.html">chain_js_events()</a></code> did not return the values of its functions.</li>
 <li>The example app for <code>shiny</code> modules now works, and the example for <code><a href="../reference/update_bucket_list.html">update_bucket_list()</a></code> finds its app.</li>
 </ul></div>
 <div class="section level3">

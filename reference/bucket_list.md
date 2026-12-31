@@ -13,7 +13,7 @@ bucket_list(
   group_name,
   input_id = group_name,
   css_id = input_id,
-  group_put_max = rep(Inf, length(labels)),
+  group_put_max = NULL,
   options = sortable_options(),
   class = "default-sortable",
   orientation = c("horizontal", "vertical")
@@ -57,7 +57,9 @@ bucket_list(
 
 - group_put_max:
 
-  Not yet implemented
+  Deprecated. This never had any effect. To limit the number of items in
+  a rank list, use the `put` element of the `group` option. See the
+  details section.
 
 - options:
 
@@ -86,8 +88,18 @@ A list with class `bucket_list`
 The `options` apply to every rank list in the bucket list. To change the
 options of a single rank list, use the `options` argument of
 [add_rank_list](https://rstudio.github.io/sortable/reference/add_rank_list.md),
-which takes precedence. The `group` option is always set to
-`group_name`.
+which takes precedence.
+
+The name of the `group` option is always set to `group_name`, but you
+can use its `pull` and `put` elements to control how items move between
+the lists. For example, to limit a rank list to 3 items, use this in
+[add_rank_list](https://rstudio.github.io/sortable/reference/add_rank_list.md):
+
+    options = sortable_options(
+      group = list(
+        put = htmlwidgets::JS("function(to) { return to.el.children.length < 3; }")
+      )
+    )
 
 The `class` also applies to every rank list. If you set `class` in
 [add_rank_list](https://rstudio.github.io/sortable/reference/add_rank_list.md),

@@ -52,7 +52,7 @@ of items between the different lists.</p>
 <span>  <span class="va">group_name</span>,</span>
 <span>  input_id <span class="op">=</span> <span class="va">group_name</span>,</span>
 <span>  css_id <span class="op">=</span> <span class="va">input_id</span>,</span>
-<span>  group_put_max <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="cn">Inf</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">labels</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  group_put_max <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  options <span class="op">=</span> <span class="fu"><a href="sortable_options.html">sortable_options</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  class <span class="op">=</span> <span class="st">"default-sortable"</span>,</span>
 <span>  orientation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"horizontal"</span>, <span class="st">"vertical"</span><span class="op">)</span></span>
@@ -97,7 +97,9 @@ container as well as the embedded rank lists.</p></dd>
 
 
 <dt id="arg-group-put-max">group_put_max<a class="anchor" aria-label="anchor" href="#arg-group-put-max"></a></dt>
-<dd><p>Not yet implemented</p></dd>
+<dd><p>Deprecated. This never had any effect. To limit the number
+of items in a rank list, use the <code>put</code> element of the <code>group</code> option. See
+the details section.</p></dd>
 
 
 <dt id="arg-options">options<a class="anchor" aria-label="anchor" href="#arg-options"></a></dt>
@@ -122,7 +124,15 @@ layout of the components on the page.</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The <code>options</code> apply to every rank list in the bucket list. To change the
 options of a single rank list, use the <code>options</code> argument of <a href="add_rank_list.html">add_rank_list</a>,
-which takes precedence.  The <code>group</code> option is always set to <code>group_name</code>.</p>
+which takes precedence.</p>
+<p>The name of the <code>group</code> option is always set to <code>group_name</code>, but you can use
+its <code>pull</code> and <code>put</code> elements to control how items move between the lists. For
+example, to limit a rank list to 3 items, use this in <a href="add_rank_list.html">add_rank_list</a>:</p>
+<p></p><div class="sourceCode r"><pre><code><span><span class="va">options</span> <span class="op">=</span> <span class="fu"><a href="../reference/sortable_options.html">sortable_options</a></span><span class="op">(</span></span>
+<span>  group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    put <span class="op">=</span> <span class="fu">htmlwidgets</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/htmlwidgets/man/JS.html" class="external-link">JS</a></span><span class="op">(</span><span class="st">"function(to) { return to.el.children.length &lt; 3; }"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre><p></p></div>
 <p>The <code>class</code> also applies to every rank list. If you set <code>class</code> in
 <a href="add_rank_list.html">add_rank_list</a>, it is added to the classes of that rank list.</p>
     </div>

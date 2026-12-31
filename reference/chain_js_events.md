@@ -20,7 +20,10 @@ chain_js_events(...)
 ## Value
 
 A single JavaScript function that will call all methods provided with
-the event
+the event. This function returns `false` if any of the methods returns
+`false`, otherwise the first value that is not `undefined`. `SortableJS`
+uses this value for some events, e.g. `onMove` can return `false` to
+prevent a move.
 
 ## See also
 
