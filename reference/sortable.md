@@ -43,6 +43,8 @@ Useful links:
 
 Authors:
 
+- Andrie de Vries <apdevries@gmail.com>
+
 - Barret Schloerke <barret@posit.co>
 
 - Kenton Russell <kent.russell@timelyportfolio.com> (Original author)

@@ -17,6 +17,14 @@
 - [`update_rank_list()`](https://rstudio.github.io/sortable/reference/update_rank_list.md)
   now updates `labels` inside a `shiny` module, after calling
   [`enable_modules()`](https://rstudio.github.io/sortable/reference/modules.md).
+- The example app for `shiny` modules now works, and the example for
+  [`update_bucket_list()`](https://rstudio.github.io/sortable/reference/update_bucket_list.md)
+  finds its app.
+
+### Documentation
+
+- New vignette on linking independent rank lists with a shared group.
+  [\#51](https://github.com/rstudio/sortable/issues/51)
 
 ### Updates
 

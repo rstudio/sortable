@@ -42,6 +42,12 @@
   You can dynamically update the values inside a `rank_list` by using
   standard shiny reactive programming techniques.
 
+- [Using grouped rank_list and bucket_list
+  elements](https://rstudio.github.io/sortable/articles/grouped_lists.md):
+
+  You can link independent rank lists by giving them the same group, so
+  that you can update one list without resetting the others.
+
 ### Using `sortable` with `shiny` modules
 
 - [Using \`sortable\` with \`shiny\`
