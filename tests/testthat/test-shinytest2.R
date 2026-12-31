@@ -1,5 +1,15 @@
 app_dir <- system.file("shiny/update_rank_list", package = "sortable")
 
+# The app is idle for a moment before it shows the results, so wait for these.
+# Otherwise a screenshot sometimes shows the busy indicator.
+wait_for_results <- function(app) {
+  app$wait_for_js(
+    "document.getElementById('results').innerText.includes('\"a\" \"b\" \"c\" \"d\" \"e\"') &&
+      !document.querySelector('.recalculating') &&
+      !document.documentElement.classList.contains('shiny-busy')"
+  )
+}
+
 test_that("{shinytest2} recording: test_update_title", {
   skip_on_cran()
   skip_on_ci()
@@ -13,8 +23,13 @@ test_that("{shinytest2} recording: test_update_title", {
     height = 945,
     width = 1619
   )
+  withr::defer(app$stop())
+  wait_for_results(app)
   app$expect_screenshot()
   app$click("btnUpdateRank")
+  app$wait_for_js(
+    "document.querySelector('.rank-list-title').innerText.includes('button 1 times')"
+  )
   app$expect_screenshot()
 })
 
@@ -31,6 +46,8 @@ test_that("{shinytest2} recording: test_change_labels", {
     height = 945,
     width = 1619
   )
+  withr::defer(app$stop())
+  wait_for_results(app)
   app$expect_values(output = "results")
   app$click("btnChangeLabels")
   app$set_inputs(
@@ -54,6 +71,8 @@ test_that("{shinytest2} recording: test_empty_labels", {
     height = 945,
     width = 1619
   )
+  withr::defer(app$stop())
+  wait_for_results(app)
   app$expect_values(output = "results")
   app$click("btnEmptyLabels")
   app$set_inputs(
