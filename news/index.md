@@ -17,6 +17,15 @@
 - [`update_rank_list()`](https://rstudio.github.io/sortable/reference/update_rank_list.md)
   now updates `labels` inside a `shiny` module, after calling
   [`enable_modules()`](https://rstudio.github.io/sortable/reference/modules.md).
+- [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md)
+  now keeps the `class` set in
+  [`add_rank_list()`](https://rstudio.github.io/sortable/reference/add_rank_list.md).
+  Previously this was ignored.
+  [\#115](https://github.com/rstudio/sortable/issues/115)
+- [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md)
+  now always sets its input value when the app starts. Previously this
+  sometimes failed with the error “Shiny.setInputValue is not a
+  function”. [\#124](https://github.com/rstudio/sortable/issues/124)
 - The example app for `shiny` modules now works, and the example for
   [`update_bucket_list()`](https://rstudio.github.io/sortable/reference/update_bucket_list.md)
   finds its app.

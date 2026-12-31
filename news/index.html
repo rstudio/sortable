@@ -47,6 +47,10 @@
 <code><a href="../reference/update_bucket_list.html">update_bucket_list()</a></code> now works after calling <code><a href="../reference/modules.html">enable_modules()</a></code>.</li>
 <li>
 <code><a href="../reference/update_rank_list.html">update_rank_list()</a></code> now updates <code>labels</code> inside a <code>shiny</code> module, after calling <code><a href="../reference/modules.html">enable_modules()</a></code>.</li>
+<li>
+<code><a href="../reference/bucket_list.html">bucket_list()</a></code> now keeps the <code>class</code> set in <code><a href="../reference/add_rank_list.html">add_rank_list()</a></code>. Previously this was ignored. <a href="https://github.com/rstudio/sortable/issues/115" class="external-link">#115</a></li>
+<li>
+<code><a href="../reference/bucket_list.html">bucket_list()</a></code> now always sets its input value when the app starts. Previously this sometimes failed with the error “Shiny.setInputValue is not a function”. <a href="https://github.com/rstudio/sortable/issues/124" class="external-link">#124</a></li>
 <li>The example app for <code>shiny</code> modules now works, and the example for <code><a href="../reference/update_bucket_list.html">update_bucket_list()</a></code> finds its app.</li>
 </ul></div>
 <div class="section level3">

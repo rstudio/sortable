@@ -81,6 +81,10 @@ options of a single rank list, use the `options` argument of
 which takes precedence. The `group` option is always set to
 `group_name`.
 
+The `class` also applies to every rank list. If you set `class` in
+[add_rank_list](https://rstudio.github.io/sortable/reference/add_rank_list.md),
+it is added to the classes of that rank list.
+
 ## See also
 
 [rank_list](https://rstudio.github.io/sortable/reference/rank_list.md),
