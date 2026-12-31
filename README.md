@@ -12,7 +12,7 @@ downloads](https://cranlogs.r-pkg.org/badges/sortable)](https://www.r-pkg.org/pk
 [![R build
 status](https://github.com/rstudio/sortable/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rstudio/sortable/actions)
 [![Codecov test
-coverage](https://codecov.io/gh/rstudio/sortable/branch/main/graph/badge.svg)](https://codecov.io/gh/rstudio/sortable?branch=main)
+coverage](https://codecov.io/gh/rstudio/sortable/branch/main/graph/badge.svg)](https://app.codecov.io/gh/rstudio/sortable?branch=main)
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- badges: end -->
