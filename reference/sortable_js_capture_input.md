@@ -1,9 +1,8 @@
 # Construct JavaScript method to capture Shiny inputs on change.
 
-This captures the state of a `sortable` list. It will look for a
-`data-rank-id` attribute of the first child for each element. If no?
-attribute exists for that particular item's first child, the inner text
-will be used as an identifier.
+This captures the state of a `sortable` list. The value of each item is
+its `data-rank-id` attribute. If an item doesn't have this attribute,
+the value is its inner text.
 
 ## Usage
 
@@ -34,6 +33,10 @@ A character vector with class `JS_EVAL`. See
 [`htmlwidgets::JS()`](https://rdrr.io/pkg/htmlwidgets/man/JS.html).
 
 ## Details
+
+If more than one item has the same text, give each a unique
+`data-rank-id`. Otherwise the input value stays the same if you swap
+these items, and Shiny doesn't detect the change.
 
 This method is used with the `onSort` option of `sortable_js`. See
 [`sortable_options()`](https://rstudio.github.io/sortable/reference/sortable_options.md).

@@ -54,6 +54,13 @@
   Previously the value was ignored, because
   [`chain_js_events()`](https://rstudio.github.io/sortable/reference/chain_js_events.md)
   did not return the values of its functions.
+- [`sortable_js()`](https://rstudio.github.io/sortable/reference/sortable_js.md),
+  [`rank_list()`](https://rstudio.github.io/sortable/reference/rank_list.md)
+  and
+  [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md)
+  now work if you use an app object in `shinytest2`, and the app doesn’t
+  load `sortable`.
+  [\#123](https://github.com/rstudio/sortable/issues/123)
 - The example app for `shiny` modules now works, and the example for
   [`update_bucket_list()`](https://rstudio.github.io/sortable/reference/update_bucket_list.md)
   finds its app.
@@ -62,6 +69,12 @@
 
 - New vignette on linking independent rank lists with a shared group.
   [\#51](https://github.com/rstudio/sortable/issues/51)
+- The help for
+  [`rank_list()`](https://rstudio.github.io/sortable/reference/rank_list.md)
+  and
+  [`sortable_js_capture_input()`](https://rstudio.github.io/sortable/reference/sortable_js_capture_input.md)
+  explains how to detect changes if items have the same text.
+  [\#121](https://github.com/rstudio/sortable/issues/121)
 
 ### Updates
 

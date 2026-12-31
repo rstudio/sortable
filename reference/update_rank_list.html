@@ -72,7 +72,10 @@ If NULL, the function generates an id of the form
 <dd><p>A character vector with the text to display inside the widget.
 This can also be a list of html tag elements.  The text content of each
 label or label name will be used to set the shiny <code>input_id</code> value.
-To create an empty <code>rank_list</code>, use <code>labels = list()</code>.</p></dd>
+To create an empty <code>rank_list</code>, use <code>labels = list()</code>.
+If more than one label has the same text, give each a unique name, e.g.
+<code>list(id1 = "Text", id2 = "Text")</code>. Otherwise the input value stays the same
+if you swap these labels, and Shiny doesn't detect the change.</p></dd>
 
 
 <dt id="arg-session">session<a class="anchor" aria-label="anchor" href="#arg-session"></a></dt>
