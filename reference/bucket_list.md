@@ -34,6 +34,8 @@ bucket_list(
 
   One or more specifications for a rank list, and must be defined by
   [add_rank_list](https://rstudio.github.io/sortable/reference/add_rank_list.md).
+  To use a list of these, e.g. if the number of rank lists is dynamic,
+  use `!!!`. For example, `bucket_list(NULL, !!!my_rank_lists)`.
 
 - group_name:
 

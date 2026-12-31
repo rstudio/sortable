@@ -61,6 +61,21 @@
   now work if you use an app object in `shinytest2`, and the app doesn’t
   load `sortable`.
   [\#123](https://github.com/rstudio/sortable/issues/123)
+- The `text` of
+  [`rank_list()`](https://rstudio.github.io/sortable/reference/rank_list.md)
+  and
+  [`add_rank_list()`](https://rstudio.github.io/sortable/reference/add_rank_list.md)
+  can again be an html tag,
+  e.g. [`shiny::textInput()`](https://rdrr.io/pkg/shiny/man/textInput.html).
+  This stopped working in R 4.3.
+  [\#105](https://github.com/rstudio/sortable/issues/105)
+- You can now use
+  [`rank_list()`](https://rstudio.github.io/sortable/reference/rank_list.md),
+  [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md)
+  and
+  [`sortable_js()`](https://rstudio.github.io/sortable/reference/sortable_js.md)
+  in Quarto documents. Previously the document did not render.
+  [\#117](https://github.com/rstudio/sortable/issues/117)
 - The example app for `shiny` modules now works, and the example for
   [`update_bucket_list()`](https://rstudio.github.io/sortable/reference/update_bucket_list.md)
   finds its app.
@@ -75,6 +90,15 @@
   [`sortable_js_capture_input()`](https://rstudio.github.io/sortable/reference/sortable_js_capture_input.md)
   explains how to detect changes if items have the same text.
   [\#121](https://github.com/rstudio/sortable/issues/121)
+- The cloning vignette explains how to clone items in
+  [`rank_list()`](https://rstudio.github.io/sortable/reference/rank_list.md)
+  and
+  [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md).
+  [\#107](https://github.com/rstudio/sortable/issues/107)
+- The vignette on updating a rank list has a new example, with a dynamic
+  number of rank lists that are restored when the app starts.
+  [\#52](https://github.com/rstudio/sortable/issues/52),
+  [\#101](https://github.com/rstudio/sortable/issues/101)
 
 ### Updates
 

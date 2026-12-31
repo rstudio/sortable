@@ -73,7 +73,8 @@ where you want the header to be empty - to do this use <code>header = NULL</code
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>One or more specifications for a rank list, and must be defined by
-<a href="add_rank_list.html">add_rank_list</a>.</p></dd>
+<a href="add_rank_list.html">add_rank_list</a>. To use a list of these, e.g. if the number of rank lists is
+dynamic, use <code>!!!</code>. For example, <code>bucket_list(NULL, !!!my_rank_lists)</code>.</p></dd>
 
 
 <dt id="arg-group-name">group_name<a class="anchor" aria-label="anchor" href="#arg-group-name"></a></dt>

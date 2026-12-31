@@ -37,6 +37,42 @@ sortable_js(
 )
 ```
 
+You can use the same options in
+[`rank_list()`](https://rstudio.github.io/sortable/reference/rank_list.md).
+In this example, you can drag items from the first list to the second
+list more than once. The first list always keeps its items:
+
+``` r
+
+rank_list(
+  text = "Drag from here",
+  labels = c("A", "B", "C"),
+  input_id = "clone_from",
+  options = sortable_options(
+    group = list(
+      name = "clone_group",
+      pull = "clone",
+      put = FALSE
+    )
+  )
+)
+
+rank_list(
+  text = "To here",
+  labels = NULL,
+  input_id = "clone_to",
+  options = sortable_options(group = "clone_group")
+)
+```
+
+To do this in a
+[`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md),
+use these `options` in
+[`add_rank_list()`](https://rstudio.github.io/sortable/reference/add_rank_list.md).
+You don’t need the `name`, since
+[`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md)
+sets this for you.
+
 ### Removing an element
 
 To remove an element from the dropped list, one option is to create a

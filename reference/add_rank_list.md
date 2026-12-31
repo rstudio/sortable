@@ -17,7 +17,9 @@ add_rank_list(text, labels = NULL, input_id = NULL, css_id = input_id, ...)
 
 - text:
 
-  Text to appear at top of list.
+  Text to appear at top of list. This can also be an html tag element,
+  e.g.
+  [`shiny::textInput()`](https://rdrr.io/pkg/shiny/man/textInput.html).
 
 - labels:
 

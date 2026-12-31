@@ -66,12 +66,16 @@
 <code>onMove</code> can now return <code>false</code> to prevent a move in a <code><a href="../reference/bucket_list.html">bucket_list()</a></code>. Previously the value was ignored, because <code><a href="../reference/chain_js_events.html">chain_js_events()</a></code> did not return the values of its functions.</li>
 <li>
 <code><a href="../reference/sortable_js.html">sortable_js()</a></code>, <code><a href="../reference/rank_list.html">rank_list()</a></code> and <code><a href="../reference/bucket_list.html">bucket_list()</a></code> now work if you use an app object in <code>shinytest2</code>, and the app doesn’t load <code>sortable</code>. <a href="https://github.com/rstudio/sortable/issues/123" class="external-link">#123</a></li>
+<li>The <code>text</code> of <code><a href="../reference/rank_list.html">rank_list()</a></code> and <code><a href="../reference/add_rank_list.html">add_rank_list()</a></code> can again be an html tag, e.g. <code><a href="https://rdrr.io/pkg/shiny/man/textInput.html" class="external-link">shiny::textInput()</a></code>. This stopped working in R 4.3. <a href="https://github.com/rstudio/sortable/issues/105" class="external-link">#105</a></li>
+<li>You can now use <code><a href="../reference/rank_list.html">rank_list()</a></code>, <code><a href="../reference/bucket_list.html">bucket_list()</a></code> and <code><a href="../reference/sortable_js.html">sortable_js()</a></code> in Quarto documents. Previously the document did not render. <a href="https://github.com/rstudio/sortable/issues/117" class="external-link">#117</a></li>
 <li>The example app for <code>shiny</code> modules now works, and the example for <code><a href="../reference/update_bucket_list.html">update_bucket_list()</a></code> finds its app.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
 <ul><li>New vignette on linking independent rank lists with a shared group. <a href="https://github.com/rstudio/sortable/issues/51" class="external-link">#51</a></li>
 <li>The help for <code><a href="../reference/rank_list.html">rank_list()</a></code> and <code><a href="../reference/sortable_js_capture_input.html">sortable_js_capture_input()</a></code> explains how to detect changes if items have the same text. <a href="https://github.com/rstudio/sortable/issues/121" class="external-link">#121</a></li>
+<li>The cloning vignette explains how to clone items in <code><a href="../reference/rank_list.html">rank_list()</a></code> and <code><a href="../reference/bucket_list.html">bucket_list()</a></code>. <a href="https://github.com/rstudio/sortable/issues/107" class="external-link">#107</a></li>
+<li>The vignette on updating a rank list has a new example, with a dynamic number of rank lists that are restored when the app starts. <a href="https://github.com/rstudio/sortable/issues/52" class="external-link">#52</a>, <a href="https://github.com/rstudio/sortable/issues/101" class="external-link">#101</a></li>
 </ul></div>
 <div class="section level3">
 <h3 id="updates-development-version">Updates<a class="anchor" aria-label="anchor" href="#updates-development-version"></a></h3>

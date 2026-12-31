@@ -27,9 +27,9 @@ list. The app demonstrates three types of drag-and-drop behaviour:
 
 ## Default, multi-drag and swapping behaviour
 
-- [Default](_w_1cc2268a53a442f1b32d4838e45cbf6c/#tab-6172-1)
-- [Multi-drag](_w_1cc2268a53a442f1b32d4838e45cbf6c/#tab-6172-2)
-- [Swap](_w_1cc2268a53a442f1b32d4838e45cbf6c/#tab-6172-3)
+- [Default](_w_6683af0ad7074db99d5083738ca386aa/#tab-3881-1)
+- [Multi-drag](_w_6683af0ad7074db99d5083738ca386aa/#tab-3881-2)
+- [Swap](_w_6683af0ad7074db99d5083738ca386aa/#tab-3881-3)
 
 **Exercise**
 
