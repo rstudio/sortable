@@ -9,13 +9,12 @@ All script should be run from the root directory, such as `source("scripts/compi
 * `compile_css.R`
   * Compiles all Sass code into css
 
-* `deploy_apps.R`
-  * Deploys all shiny application examples to shinyapps.io
-  * Deploys all learnr tutorials to shinyapps.io
+* `deploy_gallery.R`
+  * Publishes the example apps and the learnr tutorial to Posit Connect Cloud
+  * Run this by hand, once per release
 
-* `deploy_apps.R`
-  * Calls `deploy_apps.R`
-  * Called within Travis-CI.
+* `gallery/app.R`
+  * The app that contains all the examples in `inst/shiny/`, each on its own page
 
 * `download_sortablejs.R`
   * Downloads a `sortable.js` file and updates the appropriate versions
