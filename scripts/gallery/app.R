@@ -80,7 +80,7 @@ example_items <- function(names, current = NULL) {
 }
 
 external_link <- function(url, text) {
-  tags$a(href = url, target = "_blank", rel = "noopener", text)
+  tags$a(href = url, target = "_blank", rel = "noopener", text, .noWS = "after")
 }
 
 gallery_menu <- function(current = NULL) {
@@ -131,17 +131,69 @@ gallery_menu <- function(current = NULL) {
   )
 }
 
+# Shown on the front page, above the examples in each part of the menu
+descriptions <- list(
+  "Lists" = p(
+    "Use ", code("rank_list()"), " to create a list that people can put in order. ",
+    "With ", code("bucket_list()"), " you can have more than one rank list in a ",
+    "single object, e.g. to ask students to classify objects into categories."
+  ),
+  "Drag anything" = p(
+    "Use ", code("sortable_js()"), " to add drag-and-drop to any HTML element."
+  ),
+  "Update from R" = p(
+    "Use ", code("update_rank_list()"), " and ", code("update_bucket_list()"),
+    " to change a list while the app is running."
+  )
+)
+
 home_page <- function() {
+  docs_url <- "https://rstudio.github.io/sortable/"
+
   fluidPage(
     title = "sortable examples",
-    p(
-      "Example apps for the ",
-      a(href = "https://rstudio.github.io/sortable/", "sortable"),
-      " package."
+    img(
+      src = paste0(docs_url, "logo.svg"),
+      alt = "sortable package logo",
+      height = 139,
+      style = "float: right; margin-left: 20px;"
     ),
-    lapply(names(menu), function(group) {
-      tagList(h3(group), tags$ul(example_items(names(menu[[group]]))))
-    })
+    h1("sortable", style = "margin-top: 0;"),
+    p(
+      class = "lead",
+      "The ", code("sortable"), " package enables drag-and-drop behaviour in your Shiny apps."
+    ),
+    p(
+      "It does this by exposing the functionality of the ",
+      external_link("https://sortablejs.github.io/Sortable/", "SortableJS"),
+      " JavaScript library as an ",
+      external_link("https://www.htmlwidgets.org", "htmlwidget"),
+      " in R, so you can use this in Shiny apps and widgets, ",
+      code("learnr"), " tutorials as well as R Markdown."
+    ),
+    p(
+      external_link(docs_url, "Documentation"),
+      " | ",
+      external_link("https://github.com/rstudio/sortable", "GitHub"),
+      " | ",
+      external_link("https://CRAN.R-project.org/package=sortable", "CRAN")
+    ),
+    h2("Examples"),
+    p("Choose an example to try it. Each one has a link to its source code."),
+    fluidRow(lapply(names(menu), function(group) {
+      column(
+        width = 4,
+        h3(group),
+        descriptions[[group]],
+        tags$ul(example_items(names(menu[[group]])))
+      )
+    })),
+    h3("Ranking questions in learnr"),
+    p(
+      "The package also has a custom ", code("learnr"), " question type, ",
+      code("question_rank()", .noWS = "after"), ", for ranking questions with drag-and-drop. ",
+      external_link(tutorial_url, "Try the tutorial"), "."
+    )
   )
 }
 
