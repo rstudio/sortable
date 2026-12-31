@@ -344,6 +344,8 @@ drag_item <- function(app, from, to) {
   mouse("mousePressed", start)
   for (i in seq(0.1, 1, by = 0.1)) mouse("mouseMoved", start + (end - start) * i)
   mouse("mouseMoved", end + 2)
+  # SortableJS checks the position of the mouse every 50ms
+  Sys.sleep(0.3)
   mouse("mouseReleased", end + 2, buttons = 0)
   app$wait_for_idle()
 }
@@ -374,4 +376,24 @@ test_that("pull and put control what can be dragged in a bucket_list()", {
   drag_item(app, "clone_from", "clone_to")
   expect_setequal(app$get_value(input = "clone_to"), c("d", "z"))
   expect_setequal(app$get_value(input = "clone_from"), c("d", "e"))
+})
+
+test_that("onMove can prevent a move in a bucket_list()", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("shinytest2")
+
+  app <- shinytest2::AppDriver$new(
+    test_path("apps", "bucket_list_drag"),
+    width = 1000,
+    height = 1000
+  )
+  withr::defer(app$stop())
+
+  drag_item(app, "move_from", "blocked")
+  expect_equal(app$get_value(input = "blocked"), "v")
+  expect_equal(app$get_value(input = "move_from"), c("f", "g"))
+
+  drag_item(app, "move_from", "allowed")
+  expect_setequal(app$get_value(input = "allowed"), c("f", "w"))
 })
