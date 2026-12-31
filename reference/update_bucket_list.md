@@ -19,10 +19,9 @@ update_bucket_list(
 
 - css_id:
 
-  This is the css id to use, and must be unique in your shiny app. This
-  defaults to the value of `group_id`, and will be appended to the value
-  "bucket-list-container", to ensure the CSS id is unique for the
-  container as well as the embedded rank lists.
+  The `css_id` of the bucket list to update. Unless you set `css_id` in
+  [`bucket_list()`](https://rstudio.github.io/sortable/reference/bucket_list.md),
+  this is the `input_id`, which defaults to the `group_name`.
 
 - header:
 

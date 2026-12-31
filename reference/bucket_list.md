@@ -11,7 +11,8 @@ bucket_list(
   header = NULL,
   ...,
   group_name,
-  css_id = group_name,
+  input_id = group_name,
+  css_id = input_id,
   group_put_max = rep(Inf, length(labels)),
   options = sortable_options(),
   class = "default-sortable",
@@ -36,14 +37,21 @@ bucket_list(
 
 - group_name:
 
-  Passed to `SortableJS` as the group name. Also the input value set in
-  Shiny. (`input[[group_name]]`). Items can be dragged between bucket
-  lists which share the same group name.
+  Passed to `SortableJS` as the group name. Items can be dragged between
+  bucket lists which share the same group name.
+
+- input_id:
+
+  The name of the Shiny input that contains the values of all the rank
+  lists in this bucket list (`input[[input_id]]`). This defaults to the
+  value of `group_name`. If more than one bucket list has the same
+  `group_name`, set a different `input_id` for each, otherwise they
+  overwrite each other's value.
 
 - css_id:
 
   This is the css id to use, and must be unique in your shiny app. This
-  defaults to the value of `group_id`, and will be appended to the value
+  defaults to the value of `input_id`, and will be appended to the value
   "bucket-list-container", to ensure the CSS id is unique for the
   container as well as the embedded rank lists.
 

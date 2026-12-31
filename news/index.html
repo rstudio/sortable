@@ -39,6 +39,11 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="sortable-development-version">sortable (development version)<a class="anchor" aria-label="anchor" href="#sortable-development-version"></a></h2>
 <div class="section level3">
+<h3 id="enhancements-development-version">Enhancements<a class="anchor" aria-label="anchor" href="#enhancements-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/bucket_list.html">bucket_list()</a></code> gains an <code>input_id</code> argument, so that bucket lists with the same <code>group_name</code> can each have their own input value. This defaults to <code>group_name</code>, so existing code is not affected. If bucket lists do overwrite each other’s input value, there is now a warning in the R console and the browser console. <a href="https://github.com/rstudio/sortable/issues/119" class="external-link">#119</a></li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li>The startup message can now be suppressed with <code><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressPackageStartupMessages()</a></code>.</li>
 <li>
