@@ -147,6 +147,79 @@ descriptions <- list(
   )
 )
 
+# Shown above each example, except when it is embedded in a vignette
+about <- list(
+  rank_list = p(
+    "Drag the items to put them in order. The result below each list shows the value that ",
+    "your app receives. The tabs show three ways to drag: one item at a time, several ",
+    "selected items together, or swapping two items."
+  ),
+  bucket_list = p(
+    "Drag items between the two lists, for example to sort them into categories. ",
+    "The results show the items in each list, and in the bucket list as a whole."
+  ),
+  group_list = p(
+    "These are three separate rank lists that share a group, so you can drag items between ",
+    "them. Type in the text box to filter the first list. The items that you already moved ",
+    "to the other lists stay there."
+  ),
+  horizontal = p(
+    "A rank list can be horizontal or vertical. Both lists have the same items, ",
+    "and you can sort each list separately."
+  ),
+  custom_css = p(
+    "This is a normal rank list with its own colours. The app adds a CSS class to the list, ",
+    "and a few CSS rules for that class."
+  ),
+  drag_vars_to_plot = p(
+    "Drag one variable to the x box and one to the y box, to draw a scatter plot of the ",
+    code("mtcars"), " data. To change the plot, drag a variable back to the list and ",
+    "choose another one."
+  ),
+  clone_remove = p(
+    "Drag a letter from the first list, and a copy moves while the original stays in place. ",
+    "The box ", strong("To here"), " accepts at most three items. ",
+    "To delete a copy, drag it to ", strong("Remove item", .noWS = "after"), "."
+  ),
+  shiny_tabset = p(
+    "Drag the tabs ", strong("Plot", .noWS = "after"), ", ", strong("Summary"), " and ",
+    strong("Table"), " to change their order. This is an ordinary Shiny app, with one line ",
+    "of code added to make the tabs sortable."
+  ),
+  update_rank_list = p(
+    "The buttons change the list while the app is running. They set a new title, replace the ",
+    "items with random letters, sort the items, or remove them all. You can still drag the ",
+    "items yourself."
+  ),
+  update_bucket_list = p(
+    "The buttons change the header, add an item to the left list, or move the last item from ",
+    "the right list to the left one. The title of each list shows how many items it has, ",
+    "and changes when you drag items."
+  ),
+  update_rank_list_ui = p(
+    "Drag the column names to change the order of the columns in the table. ",
+    "If you choose other data, the app creates a new list with ",
+    code("renderUI()", .noWS = "after"), "."
+  ),
+  modules = p(
+    "This app uses the same Shiny module twice. Each copy has its own list, buttons and ",
+    "result, and changing one doesn't affect the other."
+  )
+)
+
+example_intro <- function(name) {
+  tags$div(
+    class = "container-fluid",
+    style = "margin-bottom: 20px;",
+    tags$div(
+      style = "max-width: 50em;",
+      h1(titles[[name]], style = "margin-top: 0; font-size: 30px;"),
+      about[[name]]
+    ),
+    tags$hr(style = "margin: 15px 0 0;")
+  )
+}
+
 home_page <- function() {
   docs_url <- "https://rstudio.github.io/sortable/"
 
@@ -210,6 +283,7 @@ ui <- function(req) {
   tagList(
     tags$head(tags$title(paste(titles[[name]], "- sortable examples"))),
     gallery_menu(name),
+    example_intro(name),
     apps[[name]]$ui
   )
 }

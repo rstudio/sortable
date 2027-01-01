@@ -2,7 +2,7 @@
 title: "Cloning and removing elements"
 output: rmarkdown::html_vignette
 description: >
-  You can clone and remove elements in a rank_list, i.e. drag an element multiple times.
+  You can clone and remove elements in a `rank_list()`, i.e. drag an element multiple times.
 vignette: >
   %\VignetteIndexEntry{Cloning and removing elements}
   %\VignetteEngine{knitr::rmarkdown}
@@ -23,7 +23,7 @@ Sometimes you want the ability to drag an item **multiple times** from a list, i
 
 And you may also then want the ability to **remove** cloned items, possibly by dragging to a "bin" or "remove item" list.
 
-<img src="figures/clone_delete.gif" style = 'width:500px;'></img>
+<img src="figures/clone_delete.gif" alt="Animation of a list with items A to E, next to two empty lists and a 'Remove item' box. A user drags copies of item A to the two lists, while the original stays in place. Dragging a copy to the box removes it." style = 'width:500px;'></img>
 
 ### Cloning an element
 

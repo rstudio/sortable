@@ -1,11 +1,11 @@
 ---
-title: "Dynamically updating a rank_list element"
+title: "Updating a list"
 output: rmarkdown::html_vignette
 description: >
-  You can dynamically update the values inside a `rank_list` by using
+  You can dynamically update the values inside a `rank_list()` by using
   standard shiny reactive programming techniques.
 vignette: >
-  %\VignetteIndexEntry{Dynamically updating a rank_list element}
+  %\VignetteIndexEntry{Updating a list}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

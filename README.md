@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# sortable <img src='man/figures/logo.png' align="right" height="139" />
+# sortable <img src='man/figures/logo.png' align="right" height="139" alt="sortable logo: a blue hexagon with the package name on three stacked tiles" />
 
 <!-- badges: start -->
 
@@ -67,6 +67,10 @@ remotes::install_github("rstudio/sortable")
 
 ## Examples
 
+Try all the examples in the
+<a href="https://01a2cc5a-6dc0-fcb5-aaf1-bcbe738e50d5.share.connect.posit.cloud/" target="_blank" aria-label="live demo (opens in a new tab)">live
+demo</a>.
+
 ### Rank list
 
 You can create a drag-and-drop input object in Shiny, using the
@@ -74,7 +78,7 @@ You can create a drag-and-drop input object in Shiny, using the
 
 <center>
 
-<img src="man/figures/rank_list_shiny.gif" style = 'width:500px;'></img>
+<img src="man/figures/rank_list_shiny.gif" alt="Animation of a Shiny app with a list of five items. A user drags items to new positions, and the result below the list updates to show the new order." style = 'width:500px;'></img>
 </center>
 
 ``` r
@@ -173,7 +177,7 @@ students to classify objects into multiple categories.
 
 <center>
 
-<img src="man/figures/bucket_list_shiny.gif" style = 'width:500px;'></img>
+<img src="man/figures/bucket_list_shiny.gif" alt="Animation of a Shiny app with two lists side by side, labelled 'Drag from here' and 'to here'. A user drags items from the first list to the second and back, and the results below show the items in each list." style = 'width:500px;'></img>
 </center>
 
 ``` r
@@ -263,7 +267,7 @@ You can also use `sortable_js()` to drag and drop other widgets:
 
 <center>
 
-<img src="man/figures/diagrammer.gif" style = 'width:500px;'></img>
+<img src="man/figures/diagrammer.gif" alt="Animation of two flow diagrams in boxes, side by side. A user drags one box past the other to switch their order, and then switches them back." style = 'width:500px;'></img>
 </center>
 
 ``` r
