@@ -3,21 +3,32 @@
 \name{is_modules_enabled}
 \alias{is_modules_enabled}
 \alias{enable_modules}
-\title{Check if shiny modules are enabled for \code{sortable}.}
+\title{Check or change whether shiny modules are enabled for \code{sortable}}
 \usage{
 is_modules_enabled()
 
 enable_modules(enable = TRUE)
 }
 \arguments{
-\item{enable}{If \code{TRUE}, enables modules. If \code{FALSE} disables them.}
+\item{enable}{If \code{TRUE} (the default), enables modules. If \code{FALSE}, disables
+them.}
 }
 \value{
 Logical value indicating whether shiny modules are enabled or not.
 }
 \description{
-Due to an early (regrettable) design decision, \code{sortable} in versions <= 0.5.0
-did not support shiny modules.
-To use \code{sortable} with shiny modules, you have to opt in to different
-behaviour, by calling \code{enable_modules()}.
+Since version 0.7.0, \code{sortable} supports shiny modules by default. In version
+0.6.0 you had to opt in, by calling \code{enable_modules()}.
+}
+\details{
+With module support, the HTML id of the container of a \code{\link[=rank_list]{rank_list()}} is
+\code{myid-rank-list}, and of a \code{\link[=bucket_list]{bucket_list()}} is \code{myid-bucket-list}. Without
+module support, these are \code{rank-list-myid} and \code{bucket-list-myid}. This matters
+only if your own CSS, JavaScript or tests refer to these ids. Input ids and CSS
+classes are the same in both cases.
+
+To keep the old ids, call \code{enable_modules(FALSE)} before you create any lists,
+e.g. directly after \code{library(sortable)}. The setting applies to the whole R
+session. The update functions, e.g. \code{\link[=update_rank_list]{update_rank_list()}}, then don't work
+inside shiny modules.
 }

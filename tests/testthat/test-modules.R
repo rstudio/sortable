@@ -1,18 +1,26 @@
-test_that("ids and modules are consistent", {
-  expect_false(is_modules_enabled())
-  expect_equal(as_rank_list_id("one"), "rank-list-one")
-
-  enable_modules()
+test_that("modules are enabled by default, and users can opt out", {
+  withr::defer(enable_modules())
   expect_true(is_modules_enabled())
   expect_equal(as_rank_list_id("one"), "one-rank-list")
+  expect_equal(as_bucket_list_id("one"), "one-bucket-list")
 
   enable_modules(FALSE)
   expect_false(is_modules_enabled())
   expect_equal(as_rank_list_id("one"), "rank-list-one")
+  expect_equal(as_bucket_list_id("one"), "bucket-list-one")
+
+  enable_modules()
+  expect_true(is_modules_enabled())
+  expect_equal(as_rank_list_id("one"), "one-rank-list")
+})
+
+test_that("the startup message announces the change and links to troubleshooting", {
+  expect_message(.onAttach(), "modules by default", class = "packageStartupMessage")
+  expect_message(.onAttach(), "shiny_modules.html#troubleshooting", fixed = TRUE)
 })
 
 test_that("update functions send messages to the container id", {
-  withr::defer(enable_modules(FALSE))
+  withr::defer(enable_modules())
   sent_to <- function(update, ...) {
     id <- NULL
     session <- list(sendInputMessage = function(inputId, message) id <<- inputId)
@@ -58,6 +66,21 @@ test_that("update_rank_list() updates labels inside a module", {
   app$wait_for_idle()
   expect_equal(app$get_text("#mod-ranks .rank-list-item"), c("x", "y", "z"))
   expect_equal(app$get_value(input = "mod-ranks"), c("x", "y", "z"))
+})
+
+test_that("update functions work after enable_modules(FALSE)", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("shinytest2")
+
+  app <- shinytest2::AppDriver$new(test_path("apps", "modules_disabled"))
+  withr::defer(app$stop())
+
+  app$click("update", wait_ = FALSE)
+  app$wait_for_js("document.querySelector('#ranks .rank-list-item').innerText === 'x'")
+  expect_equal(app$get_text("#rank-list-ranks .rank-list-title"), "new text")
+  expect_equal(app$get_text("#ranks .rank-list-item"), c("x", "y", "z"))
+  expect_match(app$get_text("#bucket-list-buckets"), "new header")
 })
 
 test_that("modules example app updates only its own rank list", {

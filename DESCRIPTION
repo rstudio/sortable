@@ -1,7 +1,7 @@
 Type: Package
 Package: sortable
 Title: Drag-and-Drop in 'shiny' Apps with 'SortableJS'
-Version: 0.6.0.9000
+Version: 0.7.0
 Authors@R: c(
     person("Andrie", "de Vries", , "apdevries@gmail.com", role = c("cre", "aut")),
     person("Barret", "Schloerke", , "barret@posit.co", role = "aut"),
@@ -23,7 +23,6 @@ URL: https://rstudio.github.io/sortable/
 BugReports: https://github.com/rstudio/sortable/issues
 Imports:
     assertthat,
-    cli,
     htmltools,
     htmlwidgets,
     jsonlite,

@@ -1,4 +1,13 @@
-# sortable (development version)
+# sortable 0.7.0
+
+## Breaking changes
+
+* Support for `shiny` modules is now on by default, so you no longer have to call `enable_modules()`. This changes the HTML ids of the containers of lists:
+
+  * For `rank_list()`, `rank-list-myid` is now `myid-rank-list`.
+  * For `bucket_list()`, `bucket-list-myid` is now `myid-bucket-list`.
+
+  You only have to do something if your own CSS, JavaScript or tests use the old ids. Either update the ids, or call `enable_modules(FALSE)` directly after `library(sortable)` to keep the old ones. Input ids and CSS classes have not changed. See the [vignette](https://rstudio.github.io/sortable/articles/shiny_modules.html) for more information.
 
 ## Enhancements
 
