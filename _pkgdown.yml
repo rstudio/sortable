@@ -3,6 +3,16 @@ template:
   bootstrap: 5
   bootswatch: cerulean
 
+navbar:
+  structure:
+    left: [intro, reference, articles, tutorials, demo, news]
+  components:
+    demo:
+      text: Live demo
+      target: _blank
+      aria-label: Live demo (opens in a new tab)
+      href: https://01a2cc5a-6dc0-fcb5-aaf1-bcbe738e50d5.share.connect.posit.cloud/
+
 reference:
 - title: Learnr question types
   desc: New question types for learnr tutorials

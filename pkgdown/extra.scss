@@ -35,3 +35,12 @@
     max-height: calc(100vh - 5rem);
   }
 }
+
+// Add an icon to links that open in a new tab, i.e. the live demo
+a.external-link[target="_blank"]::after {
+  content: "\f08e"; // Font Awesome: arrow-up-right-from-square
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 0.7em;
+  margin-left: 0.4em;
+}
