@@ -25,6 +25,29 @@ in Shiny apps and widgets, `learnr` tutorials as well as R Markdown. In
 addition, provides a custom `learnr` question type - `question_rank()`
 that allows ranking questions with drag-and-drop.
 
+## Breaking change in version 0.7.0
+
+Support for Shiny modules is now on by default. **Most apps keep working
+without any changes.**
+
+This changes the HTML ids of the containers of lists, e.g. from
+`rank-list-myid` to `myid-rank-list`. Your app is only affected if your
+own CSS, JavaScript or tests refer to these ids. Choosing your own
+`input_id` or `css_id` is not a problem, and input values,
+e.g. `input$myid`, have not changed.
+
+If your app is affected, update the ids in your code, or keep the old
+ids by adding one line:
+
+``` r
+library(sortable)
+enable_modules(FALSE)
+```
+
+See
+[troubleshooting](https://rstudio.github.io/sortable/articles/shiny_modules.html#troubleshooting)
+for how to find and fix the problem.
+
 ## Installation
 
 You can install the released version of sortable from

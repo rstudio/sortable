@@ -5,9 +5,6 @@ library(shiny)
 library(sortable)
 library(magrittr)
 
-# opt in to support for shiny modules
-enable_modules()
-
 # shiny module ui ----
 mod_rank_list_ui <- function(id, text, labels) {
   ns <- NS(id)

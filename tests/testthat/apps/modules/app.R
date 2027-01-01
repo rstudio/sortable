@@ -1,8 +1,6 @@
 library(shiny)
 library(sortable)
 
-enable_modules()
-
 mod_ui <- function(id) {
   ns <- NS(id)
   tagList(

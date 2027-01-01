@@ -136,7 +136,7 @@ test_that("bucket_list() uses group_name for the input and css id by default", {
     render(group_name = "grp"),
     render(group_name = "grp", input_id = NULL)
   )) {
-    expect_match(html, 'id="bucket-list-grp"', fixed = TRUE)
+    expect_match(html, 'id="grp-bucket-list"', fixed = TRUE)
     expect_match(html, "grp:sortablejs.bucket_list", fixed = TRUE)
   }
 })
@@ -149,12 +149,12 @@ test_that("bucket_list() input_id sets the input and css id, but not the group",
   }
 
   html <- render()
-  expect_match(html, 'id="bucket-list-input"', fixed = TRUE)
+  expect_match(html, 'id="input-bucket-list"', fixed = TRUE)
   expect_match(html, "input:sortablejs.bucket_list", fixed = TRUE)
   expect_match(html, '"group":"grp"', fixed = TRUE)
 
   html <- render(css_id = "css")
-  expect_match(html, 'id="bucket-list-css"', fixed = TRUE)
+  expect_match(html, 'id="css-bucket-list"', fixed = TRUE)
   expect_match(html, "input:sortablejs.bucket_list", fixed = TRUE)
 })
 
