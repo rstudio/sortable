@@ -1,10 +1,10 @@
 ---
-title: "Using grouped rank_list and bucket_list elements"
+title: "Linking lists with groups"
 output: rmarkdown::html_vignette
 description: >
   You can link independent rank lists by giving them the same group, so that you can update one list without resetting the others.
 vignette: >
-  %\VignetteIndexEntry{Using grouped rank_list and bucket_list elements}
+  %\VignetteIndexEntry{Linking lists with groups}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

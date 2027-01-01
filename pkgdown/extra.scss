@@ -1,0 +1,37 @@
+// Articles index: make the group headings stand out from the article links
+.template-article-index .section {
+  margin-bottom: 2.5rem;
+
+  h3 {
+    margin-top: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid $primary;
+    color: $body-color;
+    font-size: 1.6rem;
+  }
+
+  .section-desc {
+    color: $text-muted;
+  }
+
+  dt a {
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+}
+
+// pkgdown starts the Articles menu with a separator, which is not needed
+.navbar .dropdown-menu > li:first-child:has(> .dropdown-divider) {
+  display: none;
+}
+
+// pkgdown limits menus to 280px, which hides the end of the Articles menu
+@include media-breakpoint-up(lg) {
+  .navbar .dropdown-menu {
+    max-height: calc(100vh - 5rem);
+  }
+}

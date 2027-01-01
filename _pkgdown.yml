@@ -41,21 +41,28 @@ tutorials:
   url: https://01a2cc5b-554f-6b73-add3-5264ab01d053.share.connect.posit.cloud/
 
 
+# `navbar` adds the group to the Articles menu, with this heading. Leave it out of
+# at least one group, because only then does the menu link to the index page.
 articles:
 
 - title: Getting started
+  navbar: Getting started
+  desc: Create drag-and-drop lists in a Shiny app, and change how they look.
   contents:
   - built_in
   - using_custom_css
 
-- title: Take control of `sortable.js`
+- title: Lists in Shiny apps
+  navbar: Lists in Shiny apps
+  desc: Update, link and copy lists, and use them in Shiny modules.
+  contents:
+  - updating_rank_list
+  - grouped_lists
+  - cloning
+  - shiny_modules
+
+- title: Beyond lists
+  desc: Use the SortableJS library directly, to drag and drop any HTML element.
   contents:
   - understanding_sortable_js
   - novel_solutions
-  - cloning
-  - updating_rank_list
-  - grouped_lists
-
-- title: Using `sortable` with `shiny` modules
-  contents:
-  - shiny_modules

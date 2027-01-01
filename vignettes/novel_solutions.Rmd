@@ -1,10 +1,10 @@
 ---
-title: "Novel solutions using sortable in shiny apps"
+title: "Sorting any Shiny element"
 output: rmarkdown::html_vignette
 description: >
   Once you understand some of the inner workings of `sortable.js`, you can create sortable widgets using any shiny object.
 vignette: >
-  %\VignetteIndexEntry{Novel solutions using sortable in shiny apps}
+  %\VignetteIndexEntry{Sorting any Shiny element}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
