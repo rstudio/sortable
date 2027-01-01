@@ -1,4 +1,4 @@
-# Using grouped rank_list and bucket_list elements
+# Linking lists with groups
 
 ## Introduction
 

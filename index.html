@@ -38,13 +38,30 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
-<li class="nav-item"><a class="nav-link" href="articles/index.html">Articles</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
+    <li><a class="dropdown-item" href="articles/built_in.html">Rank lists and bucket lists</a></li>
+    <li><a class="dropdown-item" href="articles/using_custom_css.html">Using custom styles with CSS</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Lists in Shiny apps</h6></li>
+    <li><a class="dropdown-item" href="articles/updating_rank_list.html">Updating a list</a></li>
+    <li><a class="dropdown-item" href="articles/grouped_lists.html">Linking lists with groups</a></li>
+    <li><a class="dropdown-item" href="articles/cloning.html">Cloning and removing elements</a></li>
+    <li><a class="dropdown-item" href="articles/shiny_modules.html">Using sortable with Shiny modules</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="articles/index.html">More articles...</a></li>
+  </ul>
+</li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
 <li><a class="dropdown-item" href="tutorials/tutorial_question_rank.html">Using ranking questions in learnr</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="external-link nav-link" href="https://01a2cc5a-6dc0-fcb5-aaf1-bcbe738e50d5.share.connect.posit.cloud/" target="_blank" aria-label="Live demo (opens in a new tab)">Live demo</a></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -92,12 +109,13 @@
 <div class="section level2">
 <h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
 </h2>
+<p>Try all the examples in the <a href="https://01a2cc5a-6dc0-fcb5-aaf1-bcbe738e50d5.share.connect.posit.cloud/" target="_blank" aria-label="live demo (opens in a new tab)" class="external-link">live demo</a>.</p>
 <div class="section level3">
 <h3 id="rank-list">Rank list<a class="anchor" aria-label="anchor" href="#rank-list"></a>
 </h3>
 <p>You can create a drag-and-drop input object in Shiny, using the <code><a href="reference/rank_list.html">rank_list()</a></code> function.</p>
 <center>
-<img src="reference/figures/rank_list_shiny.gif" style="width:500px;">
+<img src="reference/figures/rank_list_shiny.gif" alt="Animation of a Shiny app with a list of five items. A user drags items to new positions, and the result below the list updates to show the new order." style="width:500px;">
 </center>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Example shiny app with rank list</span></span>
@@ -191,7 +209,7 @@
 </h3>
 <p>With a bucket list you can have more than one rank lists in a single object. This can be useful for bucketing tasks, e.g. asking your students to classify objects into multiple categories.</p>
 <center>
-<img src="reference/figures/bucket_list_shiny.gif" style="width:500px;">
+<img src="reference/figures/bucket_list_shiny.gif" alt="Animation of a Shiny app with two lists side by side, labelled 'Drag from here' and 'to here'. A user drags items from the first list to the second and back, and the results below show the items in each list." style="width:500px;">
 </center>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Example shiny app with bucket list</span></span>
@@ -278,7 +296,7 @@
 </h3>
 <p>You can also use <code><a href="reference/sortable_js.html">sortable_js()</a></code> to drag and drop other widgets:</p>
 <center>
-<img src="reference/figures/diagrammer.gif" style="width:500px;">
+<img src="reference/figures/diagrammer.gif" alt="Animation of two flow diagrams in boxes, side by side. A user drags one box past the other to switch their order, and then switches them back." style="width:500px;">
 </center>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rich-iannone.github.io/DiagrammeR/" class="external-link">DiagrammeR</a></span><span class="op">)</span></span>

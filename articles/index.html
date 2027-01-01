@@ -16,11 +16,26 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
+<li class="active nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
+    <li><a class="dropdown-item" href="../articles/built_in.html">Rank lists and bucket lists</a></li>
+    <li><a class="dropdown-item" href="../articles/using_custom_css.html">Using custom styles with CSS</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Lists in Shiny apps</h6></li>
+    <li><a class="dropdown-item" href="../articles/updating_rank_list.html">Updating a list</a></li>
+    <li><a class="dropdown-item" href="../articles/grouped_lists.html">Linking lists with groups</a></li>
+    <li><a class="dropdown-item" href="../articles/cloning.html">Cloning and removing elements</a></li>
+    <li><a class="dropdown-item" href="../articles/shiny_modules.html">Using sortable with Shiny modules</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
+  </ul></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials"><li><a class="dropdown-item" href="../tutorials/tutorial_question_rank.html">Using ranking questions in learnr</a></li>
   </ul></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://01a2cc5a-6dc0-fcb5-aaf1-bcbe738e50d5.share.connect.posit.cloud/" target="_blank" aria-label="Live demo (opens in a new tab)">Live demo</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -37,34 +52,34 @@
 
     <div class="section ">
       <h3>Getting started</h3>
-      <div class="section-desc"></div>
+      <div class="section-desc"><p>Create drag-and-drop lists in a Shiny app, and change how they look.</p></div>
 
-      <dl><dt><a href="built_in.html">Using rank list and bucket lists in Shiny apps</a></dt>
-        <dd><p>An introduction to rank list and bucket list elemens, as provided by the <code>sortable</code> package. A rank list allows you to rank items by drag-and-drop, and a bucket list lets you drag items between linked rank lists.</p>
+      <dl><dt><a href="built_in.html">Rank lists and bucket lists</a></dt>
+        <dd><p>An introduction to rank list and bucket list elements, as provided by the <code>sortable</code> package. A rank list allows you to rank items by drag-and-drop, and a bucket list lets you drag items between linked rank lists.</p>
         </dd><dt><a href="using_custom_css.html">Using custom styles with CSS</a></dt>
-        <dd><p>Sometimes you may want to control the appearance of your rank_list elements, and override the default CSS classes.</p>
+        <dd><p>Sometimes you may want to control the appearance of your <code><a href="../reference/rank_list.html">rank_list()</a></code> elements, and override the default CSS classes.</p>
       </dd></dl></div>
     <div class="section ">
-      <h3>Take control of <code>sortable.js</code></h3>
-      <div class="section-desc"></div>
+      <h3>Lists in Shiny apps</h3>
+      <div class="section-desc"><p>Update, link and copy lists, and use them in Shiny modules.</p></div>
+
+      <dl><dt><a href="updating_rank_list.html">Updating a list</a></dt>
+        <dd><p>You can dynamically update the values inside a <code><a href="../reference/rank_list.html">rank_list()</a></code> by using standard shiny reactive programming techniques.</p>
+        </dd><dt><a href="grouped_lists.html">Linking lists with groups</a></dt>
+        <dd><p>You can link independent rank lists by giving them the same group, so that you can update one list without resetting the others.</p>
+        </dd><dt><a href="cloning.html">Cloning and removing elements</a></dt>
+        <dd><p>You can clone and remove elements in a <code><a href="../reference/rank_list.html">rank_list()</a></code>, i.e. drag an element multiple times.</p>
+        </dd><dt><a href="shiny_modules.html">Using sortable with Shiny modules</a></dt>
+        <dd><p>How to use <code>sortable</code> with Shiny modules, what changed in version 0.7.0, and how to fix an app that is affected by the change.</p>
+      </dd></dl></div>
+    <div class="section ">
+      <h3>Beyond lists</h3>
+      <div class="section-desc"><p>Use the SortableJS library directly, to drag and drop any HTML element.</p></div>
 
       <dl><dt><a href="understanding_sortable_js.html">Understanding the interface to sortable.js</a></dt>
         <dd><p>Understanding the key idea of <code>sortable.js</code> will help you to write your own custom sortable widgets.</p>
-        </dd><dt><a href="novel_solutions.html">Novel solutions using sortable in shiny apps</a></dt>
+        </dd><dt><a href="novel_solutions.html">Sorting any Shiny element</a></dt>
         <dd><p>Once you understand some of the inner workings of <code>sortable.js</code>, you can create sortable widgets using any shiny object.</p>
-        </dd><dt><a href="cloning.html">Cloning and removing elements</a></dt>
-        <dd><p>You can clone and remove elements in a rank_list, i.e. drag an element multiple times.</p>
-        </dd><dt><a href="updating_rank_list.html">Dynamically updating a rank_list element</a></dt>
-        <dd><p>You can dynamically update the values inside a <code>rank_list</code> by using standard shiny reactive programming techniques.</p>
-        </dd><dt><a href="grouped_lists.html">Using grouped rank_list and bucket_list elements</a></dt>
-        <dd><p>You can link independent rank lists by giving them the same group, so that you can update one list without resetting the others.</p>
-      </dd></dl></div>
-    <div class="section ">
-      <h3>Using <code>sortable</code> with <code>shiny</code> modules</h3>
-      <div class="section-desc"></div>
-
-      <dl><dt><a href="shiny_modules.html">Using `sortable` with `shiny` modules</a></dt>
-        <dd><p>This vignette explains how to use sortable with <code>shiny</code> modules, what changed in version 0.7.0, and how to fix an app that is affected by the change.</p>
       </dd></dl></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

@@ -54,13 +54,18 @@ remotes::install_github("rstudio/sortable")
 
 ## Examples
 
+Try all the examples in the [live
+demo](https://01a2cc5a-6dc0-fcb5-aaf1-bcbe738e50d5.share.connect.posit.cloud/).
+
 ### Rank list
 
 You can create a drag-and-drop input object in Shiny, using the
 [`rank_list()`](https://rstudio.github.io/sortable/reference/rank_list.md)
 function.
 
-![](reference/figures/rank_list_shiny.gif)
+![Animation of a Shiny app with a list of five items. A user drags items
+to new positions, and the result below the list updates to show the new
+order.](reference/figures/rank_list_shiny.gif)
 
 ``` r
 
@@ -157,7 +162,10 @@ With a bucket list you can have more than one rank lists in a single
 object. This can be useful for bucketing tasks, e.g. asking your
 students to classify objects into multiple categories.
 
-![](reference/figures/bucket_list_shiny.gif)
+![Animation of a Shiny app with two lists side by side, labelled 'Drag
+from here' and 'to here'. A user drags items from the first list to the
+second and back, and the results below show the items in each
+list.](reference/figures/bucket_list_shiny.gif)
 
 ``` r
 
@@ -247,7 +255,9 @@ You can also use
 [`sortable_js()`](https://rstudio.github.io/sortable/reference/sortable_js.md)
 to drag and drop other widgets:
 
-![](reference/figures/diagrammer.gif)
+![Animation of two flow diagrams in boxes, side by side. A user drags
+one box past the other to switch their order, and then switches them
+back.](reference/figures/diagrammer.gif)
 
 ``` r
 

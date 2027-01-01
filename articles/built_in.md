@@ -1,4 +1,4 @@
-# Using rank list and bucket lists in Shiny apps
+# Rank lists and bucket lists
 
 ## Introduction
 
@@ -27,9 +27,9 @@ list. The app demonstrates three types of drag-and-drop behaviour:
 
 ## Default, multi-drag and swapping behaviour
 
-- [Default](_w_b960c18bbb7841328d28c8a632e53af0/#tab-3801-1)
-- [Multi-drag](_w_b960c18bbb7841328d28c8a632e53af0/#tab-3801-2)
-- [Swap](_w_b960c18bbb7841328d28c8a632e53af0/#tab-3801-3)
+- [Default](_w_aecd7d6a38174c23a19fd8dd57fed47b/#tab-8365-1)
+- [Multi-drag](_w_aecd7d6a38174c23a19fd8dd57fed47b/#tab-8365-2)
+- [Swap](_w_aecd7d6a38174c23a19fd8dd57fed47b/#tab-8365-3)
 
 **Exercise**
 

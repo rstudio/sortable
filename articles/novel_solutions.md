@@ -1,4 +1,4 @@
-# Novel solutions using sortable in shiny apps
+# Sorting any Shiny element
 
 ``` r
 

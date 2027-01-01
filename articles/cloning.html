@@ -16,9 +16,9 @@
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Cloning and removing elements">
-<meta name="description" content="You can clone and remove elements in a rank_list, i.e. drag an element multiple times.
+<meta name="description" content="You can clone and remove elements in a `rank_list()`, i.e. drag an element multiple times.
 ">
-<meta property="og:description" content="You can clone and remove elements in a rank_list, i.e. drag an element multiple times.
+<meta property="og:description" content="You can clone and remove elements in a `rank_list()`, i.e. drag an element multiple times.
 ">
 <meta property="og:image" content="https://rstudio.github.io/sortable/logo.svg">
 </head>
@@ -40,13 +40,30 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
+<li class="active nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
+    <li><a class="dropdown-item" href="../articles/built_in.html">Rank lists and bucket lists</a></li>
+    <li><a class="dropdown-item" href="../articles/using_custom_css.html">Using custom styles with CSS</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Lists in Shiny apps</h6></li>
+    <li><a class="dropdown-item" href="../articles/updating_rank_list.html">Updating a list</a></li>
+    <li><a class="dropdown-item" href="../articles/grouped_lists.html">Linking lists with groups</a></li>
+    <li><a class="dropdown-item" href="../articles/cloning.html">Cloning and removing elements</a></li>
+    <li><a class="dropdown-item" href="../articles/shiny_modules.html">Using sortable with Shiny modules</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
+  </ul>
+</li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
 <li><a class="dropdown-item" href="../tutorials/tutorial_question_rank.html">Using ranking questions in learnr</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="external-link nav-link" href="https://01a2cc5a-6dc0-fcb5-aaf1-bcbe738e50d5.share.connect.posit.cloud/" target="_blank" aria-label="Live demo (opens in a new tab)">Live demo</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -83,7 +100,7 @@ times</strong> from a list, in other words the ability to
 <strong>“clone”</strong> the items of the original list.</p>
 <p>And you may also then want the ability to <strong>remove</strong>
 cloned items, possibly by dragging to a “bin” or “remove item” list.</p>
-<p><img src="figures/clone_delete.gif" style="width:500px;"></p>
+<p><img src="figures/clone_delete.gif" alt="Animation of a list with items A to E, next to two empty lists and a 'Remove item' box. A user drags copies of item A to the two lists, while the original stays in place. Dragging a copy to the box removes it." style="width:500px;"></p>
 <div class="section level3">
 <h3 id="cloning-an-element">Cloning an element<a class="anchor" aria-label="anchor" href="#cloning-an-element"></a>
 </h3>

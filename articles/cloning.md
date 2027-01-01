@@ -9,7 +9,10 @@ original list.
 And you may also then want the ability to **remove** cloned items,
 possibly by dragging to a “bin” or “remove item” list.
 
-![](figures/clone_delete.gif)
+![Animation of a list with items A to E, next to two empty lists and a
+'Remove item' box. A user drags copies of item A to the two lists, while
+the original stays in place. Dragging a copy to the box removes
+it.](figures/clone_delete.gif)
 
 ### Cloning an element
 

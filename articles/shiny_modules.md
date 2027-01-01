@@ -1,4 +1,4 @@
-# Using \`sortable\` with \`shiny\` modules
+# Using sortable with Shiny modules
 
 ## Summary
 

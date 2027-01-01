@@ -1,4 +1,4 @@
-# Dynamically updating a rank_list element
+# Updating a list
 
 ## Introduction
 

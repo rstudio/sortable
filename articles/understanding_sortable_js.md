@@ -123,8 +123,14 @@ Again, notice that the HTML `id` matches the `css_id`.
 tagList(
   tags$div(
     id = "example03",
-    tags$image(src = base64enc::dataURI(file = pngfile_1, mime = "image/png")),
-    tags$image(src = base64enc::dataURI(file = pngfile_2, mime = "image/png"))
+    tags$image(
+      src = base64enc::dataURI(file = pngfile_1, mime = "image/png"),
+      alt = "Scatter plot of 100 random values, titled Moves Like Jagger"
+    ),
+    tags$image(
+      src = base64enc::dataURI(file = pngfile_2, mime = "image/png"),
+      alt = "Bar plot of nine bars of increasing height, titled I Like the Way You Move"
+    )
   ),
   sortable_js(css_id = "example03")
 )
@@ -146,7 +152,10 @@ knitr::read_chunk(
 )
 ```
 
-![](figures/drag_vars_to_plot.gif)
+![Animation of a Shiny app with a list of variables, and boxes for the x
+and y axes. A user drags cyl to x and mpg to y, and a scatter plot
+appears. The user then replaces cyl with drat, and the plot
+changes.](figures/drag_vars_to_plot.gif)
 
 ## Dragging and dropping shiny tabs
 
@@ -279,4 +288,7 @@ server = function(input, output) {
 shinyApp( ui, server )
 ```
 
-![](figures/sortable_tabs.gif)
+![Animation of a Shiny app with three tabs: Plot, Summary and Table. A
+user drags the Summary tab in front of the Plot tab, and then moves it
+back. The tabs still show their own content when
+selected.](figures/sortable_tabs.gif)
