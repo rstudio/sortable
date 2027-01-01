@@ -53,6 +53,6 @@
 - [Using \`sortable\` with \`shiny\`
   modules](https://rstudio.github.io/sortable/articles/shiny_modules.md):
 
-  This vignette explains how to use sortable with `shiny` modules,
-  including how to enable module support and how ID handling works with
-  modules.
+  This vignette explains how to use sortable with `shiny` modules, what
+  changed in version 0.7.0, and how to fix an app that is affected by
+  the change.

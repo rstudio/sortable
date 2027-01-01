@@ -54,7 +54,7 @@ Using sortable functions inside a Shiny app
   [`enable_modules()`](https://rstudio.github.io/sortable/reference/modules.md)
   :
 
-  Check if shiny modules are enabled for `sortable`.
+  Check or change whether shiny modules are enabled for `sortable`
 
 ## Package documentation
 

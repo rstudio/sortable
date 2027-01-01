@@ -16,9 +16,9 @@
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Using `sortable` with `shiny` modules">
-<meta name="description" content="This vignette explains how to use sortable with `shiny` modules, including how to enable module support and how ID handling works with modules.
+<meta name="description" content="This vignette explains how to use sortable with `shiny` modules, what changed in version 0.7.0, and how to fix an app that is affected by the change.
 ">
-<meta property="og:description" content="This vignette explains how to use sortable with `shiny` modules, including how to enable module support and how ID handling works with modules.
+<meta property="og:description" content="This vignette explains how to use sortable with `shiny` modules, what changed in version 0.7.0, and how to fix an app that is affected by the change.
 ">
 <meta property="og:image" content="https://rstudio.github.io/sortable/logo.svg">
 </head>
@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">sortable</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -88,76 +88,202 @@ pre[class] {
 <div class="section level2">
 <h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
 </h2>
-<p>If you use <code>sortable</code> with <code>shiny</code> modules, opt
-into a fix by adding this line of code to your app:</p>
+<p>You can use <code>sortable</code> with <code>shiny</code> modules
+without any setup.</p>
+<p>This is a breaking change in <code>sortable</code> 0.7.0, because it
+changes the HTML IDs of the containers of lists. Most apps keep working
+without any changes. Your app is only affected if your own CSS,
+JavaScript or tests use the old IDs.</p>
+<p>If something stopped working after you updated <code>sortable</code>,
+see <a href="#troubleshooting">Troubleshooting</a>. To keep the old IDs,
+add this line of code directly after <code><a href="https://rstudio.github.io/sortable/">library(sortable)</a></code>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/modules.html">enable_modules</a></span><span class="op">(</span><span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># or simply enable_modules()</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/modules.html">enable_modules</a></span><span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>Modules provide a way to create reusable components
+<p>Modules provide a way to create reusable components in
 <code>shiny</code> applications. When working with modules, using the
 correct namespace of input and output IDs is crucial.</p>
-<p>Due to an early design decision, the <code>sortable</code> package
-(<code>versions &lt;= 0.5.0</code>) did not fully support
-<code>shiny</code> modules.</p>
-<p>This vignette explains how to use sortable with <code>shiny</code>
-modules and the changes that were made to support this
-functionality.</p>
+<p>Due to an early design decision, <code>sortable</code> did not fully
+support <code>shiny</code> modules in versions up to 0.5.0. In version
+0.6.0 you could opt in to module support by calling
+<code><a href="../reference/modules.html">enable_modules()</a></code>. Since version 0.7.0, module support is on
+by default.</p>
 </div>
 <div class="section level2">
-<h2 id="understanding-the-module-namespace-issue">Understanding the module namespace issue<a class="anchor" aria-label="anchor" href="#understanding-the-module-namespace-issue"></a>
+<h2 id="using-sortable-in-a-module">Using <code>sortable</code> in a module<a class="anchor" aria-label="anchor" href="#using-sortable-in-a-module"></a>
+</h2>
+<p>Use <code><a href="https://rdrr.io/pkg/shiny/man/NS.html" class="external-link">NS()</a></code> for the <code>input_id</code> in the UI of the
+module, as for any other input. In the server of the module, use the ID
+without the namespace:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rstudio.github.io/sortable/">sortable</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">rank_ui</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">ns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/NS.html" class="external-link">NS</a></span><span class="op">(</span><span class="va">id</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../reference/rank_list.html">rank_list</a></span><span class="op">(</span><span class="st">"Change the order"</span>, labels <span class="op">=</span> <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, input_id <span class="op">=</span> <span class="fu">ns</span><span class="op">(</span><span class="st">"ranks"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/actionButton.html" class="external-link">actionButton</a></span><span class="op">(</span><span class="fu">ns</span><span class="op">(</span><span class="st">"reset"</span><span class="op">)</span>, <span class="st">"Reset"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/textOutput.html" class="external-link">verbatimTextOutput</a></span><span class="op">(</span><span class="fu">ns</span><span class="op">(</span><span class="st">"result"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">rank_server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/moduleServer.html" class="external-link">moduleServer</a></span><span class="op">(</span><span class="va">id</span>, <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">output</span><span class="op">$</span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderPrint.html" class="external-link">renderPrint</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">ranks</span><span class="op">)</span></span>
+<span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">reset</span>, <span class="op">{</span></span>
+<span>      <span class="fu"><a href="../reference/update_rank_list.html">update_rank_list</a></span><span class="op">(</span><span class="st">"ranks"</span>, labels <span class="op">=</span> <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span>
+<span>    <span class="op">}</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span><span class="fu">rank_ui</span><span class="op">(</span><span class="st">"one"</span><span class="op">)</span>, <span class="fu">rank_ui</span><span class="op">(</span><span class="st">"two"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">rank_server</span><span class="op">(</span><span class="st">"one"</span><span class="op">)</span></span>
+<span>  <span class="fu">rank_server</span><span class="op">(</span><span class="st">"two"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="what-changed">What changed<a class="anchor" aria-label="anchor" href="#what-changed"></a>
 </h2>
 <p>In <code>shiny</code> modules, element IDs are automatically
 namespaced using a prefix followed by a dash. For example, if you create
 a module with ID <code>mymodule</code> and an input with ID
 <code>myinput</code>, <code>shiny</code> will create an ID like
 <code>mymodule-myinput</code>.</p>
-<p>Initially, the <code>sortable</code> package used ID formats that
-were incompatible with this namespace approach. The IDs were created as
-<code>rank-list-{id}</code> or <code>bucket-list-{id}</code>, which
-placed the key part at the beginning of the ID.</p>
+<p>Previously, <code>sortable</code> also added a prefix to the ID of
+the container of a list, which was incompatible with this approach. It
+now adds a suffix instead:</p>
+<table class="table">
+<thead><tr class="header">
+<th>Function</th>
+<th>Old ID</th>
+<th>New ID</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="../reference/rank_list.html">rank_list()</a></code></td>
+<td><code>rank-list-myid</code></td>
+<td><code>myid-rank-list</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/bucket_list.html">bucket_list()</a></code></td>
+<td><code>bucket-list-myid</code></td>
+<td><code>myid-bucket-list</code></td>
+</tr>
+</tbody>
+</table>
+<p>The following have not changed:</p>
+<ul>
+<li>The IDs of inputs, e.g. <code>input$myid</code>
+</li>
+<li>The ID of the list inside the container, which is the
+<code>css_id</code>, e.g. <code>#myid</code>
+</li>
+<li>CSS classes, e.g. <code>.rank-list-container</code> and
+<code>.rank-list-item</code>
+</li>
+</ul>
 </div>
 <div class="section level2">
-<h2 id="enabling-and-disabling-shiny-modules-support">Enabling and disabling shiny modules support<a class="anchor" aria-label="anchor" href="#enabling-and-disabling-shiny-modules-support"></a>
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" aria-label="anchor" href="#troubleshooting"></a>
 </h2>
-<p>The <code>sortable</code> package provides functions to control
-whether module support is enabled:</p>
-<p>To check if module support is currently enabled:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/modules.html">is_modules_enabled</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>To enable module support:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/modules.html">enable_modules</a></span><span class="op">(</span><span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># or simply enable_modules()</span></span></code></pre></div>
-<p>When module support is enabled, the ID format changes: -
-<code>as_rank_list_id("myid")</code> will return
-<code>"myid-rank-list"</code> (instead of <code>"rank-list-myid"</code>)
-- <code>as_bucket_list_id("myid")</code> will return
-<code>"myid-bucket-list"</code> (instead of
-<code>"bucket-list-myid"</code>)</p>
-<p>This change puts the key part at the end, making it compatible with
-the <code>shiny</code> module namespace system.</p>
-<p>To disable module support (reverting to <code>&lt;= 0.5.0</code>
-behavior):</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/modules.html">enable_modules</a></span><span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
-<h3 id="backward-compatibility">Backward Compatibility<a class="anchor" aria-label="anchor" href="#backward-compatibility"></a>
+<h3 id="is-this-the-cause-of-my-problem">Is this the cause of my problem?<a class="anchor" aria-label="anchor" href="#is-this-the-cause-of-my-problem"></a>
 </h3>
-<p>The fix was designed to be backward compatible:</p>
-<ol style="list-style-type: decimal">
-<li>By default, module mode is disabled
-(<code>sortable_env$modules = FALSE</code>)</li>
-<li>Users must explicitly opt-in by calling
-<code><a href="../reference/modules.html">enable_modules()</a></code>
-</li>
-<li>Existing code that doesn’t use modules continues to work without
-changes</li>
-</ol>
-<p>This approach ensures that existing applications won’t break, while
-providing a path forward for applications that need module support.</p>
+<p>Code that uses an old ID usually doesn’t give an error. It just stops
+having an effect, for example:</p>
+<ul>
+<li>Your custom style of a list has disappeared.</li>
+<li>Your JavaScript, or a package such as <code>shinyjs</code>, no
+longer changes, shows or hides a list.</li>
+<li>A <code>shinytest2</code> test can’t find a list.</li>
+</ul>
+<p>To find out if the change of IDs is the cause, add
+<code>enable_modules(FALSE)</code> directly after
+<code><a href="https://rstudio.github.io/sortable/">library(sortable)</a></code>, and restart R. If this fixes the
+problem, your code uses an old ID. If not, the cause is something
+else.</p>
+<p>Choosing your own <code>input_id</code> or <code>css_id</code> in
+<code><a href="../reference/rank_list.html">rank_list()</a></code> or <code><a href="../reference/bucket_list.html">bucket_list()</a></code> is not a problem
+by itself.</p>
 </div>
+<div class="section level3">
+<h3 id="find-and-update-the-old-ids">Find and update the old IDs<a class="anchor" aria-label="anchor" href="#find-and-update-the-old-ids"></a>
+</h3>
+<p>Search all files of your app, including <code>.css</code> and
+<code>.js</code> files, for <code>rank-list-</code> and
+<code>bucket-list-</code>. Ignore CSS classes, such as
+<code>.rank-list-item</code>, because these have not changed. Then move
+the prefix to the end of the ID:</p>
+<table class="table">
+<colgroup>
+<col width="11%">
+<col width="44%">
+<col width="44%">
+</colgroup>
+<thead><tr class="header">
+<th>Where</th>
+<th>Old code</th>
+<th>New code</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>CSS</td>
+<td><code>#rank-list-myid {color: red;}</code></td>
+<td><code>#myid-rank-list {color: red;}</code></td>
+</tr>
+<tr class="even">
+<td>JavaScript</td>
+<td><code>document.getElementById("rank-list-myid")</code></td>
+<td><code>document.getElementById("myid-rank-list")</code></td>
+</tr>
+<tr class="odd">
+<td><code>shinyjs</code></td>
+<td><code>hide("rank-list-myid")</code></td>
+<td><code>hide("myid-rank-list")</code></td>
+</tr>
+<tr class="even">
+<td>Tests</td>
+<td><code>app$get_text("#rank-list-myid")</code></td>
+<td><code>app$get_text("#myid-rank-list")</code></td>
+</tr>
+</tbody>
+</table>
+<p>Here, <code>myid</code> is the <code>css_id</code> of the list.
+Unless you set it, this is the same as the <code>input_id</code>. For a
+<code><a href="../reference/bucket_list.html">bucket_list()</a></code>, the default <code>input_id</code> is the
+<code>group_name</code>.</p>
+<p>If you can’t find the ID, right-click the list in your browser and
+select <em>Inspect</em>, to see the ID of the container.</p>
+</div>
+<div class="section level3">
+<h3 id="my-app-already-calls-enable_modules">My app already calls <code>enable_modules()</code><a class="anchor" aria-label="anchor" href="#my-app-already-calls-enable_modules"></a>
+</h3>
+<p>Your app continues to work, and its IDs don’t change. You can remove
+this line.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="keeping-the-old-ids">Keeping the old IDs<a class="anchor" aria-label="anchor" href="#keeping-the-old-ids"></a>
+</h2>
+<p>To disable module support, and keep the IDs of earlier versions, call
+this before you create any lists:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/modules.html">enable_modules</a></span><span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>This applies to all lists in the R session. The functions
+<code><a href="../reference/update_rank_list.html">update_rank_list()</a></code> and <code><a href="../reference/update_bucket_list.html">update_bucket_list()</a></code>
+then don’t work inside modules.</p>
+<p>To check if module support is enabled:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/modules.html">is_modules_enabled</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

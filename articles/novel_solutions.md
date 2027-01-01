@@ -3,7 +3,7 @@
 ``` r
 
 library(sortable)
-#> To use sortable with shiny modules, run `sortable::enable_modules()` to opt into the new standard. See https://rstudio.github.io/sortable/articles/shiny_modules.html for more information.
+#> sortable 0.7.0 turns on support for shiny modules by default. Most apps are not affected. If your CSS or JavaScript stopped working, see https://rstudio.github.io/sortable/articles/shiny_modules.html#troubleshooting
 ```
 
 ## Creating an app

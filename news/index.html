@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">sortable</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,20 +37,29 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="sortable-development-version">sortable (development version)<a class="anchor" aria-label="anchor" href="#sortable-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.7.0" id="sortable-070">sortable 0.7.0<a class="anchor" aria-label="anchor" href="#sortable-070"></a></h2>
 <div class="section level3">
-<h3 id="enhancements-development-version">Enhancements<a class="anchor" aria-label="anchor" href="#enhancements-development-version"></a></h3>
+<h3 id="breaking-changes-0-7-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-7-0"></a></h3>
+<ul><li>
+<p>Support for <code>shiny</code> modules is now on by default, so you no longer have to call <code><a href="../reference/modules.html">enable_modules()</a></code>. This changes the HTML ids of the containers of lists:</p>
+<ul><li>For <code><a href="../reference/rank_list.html">rank_list()</a></code>, <code>rank-list-myid</code> is now <code>myid-rank-list</code>.</li>
+<li>For <code><a href="../reference/bucket_list.html">bucket_list()</a></code>, <code>bucket-list-myid</code> is now <code>myid-bucket-list</code>.</li>
+</ul><p>You only have to do something if your own CSS, JavaScript or tests use the old ids. Either update the ids, or call <code>enable_modules(FALSE)</code> directly after <code><a href="https://rstudio.github.io/sortable/">library(sortable)</a></code> to keep the old ones. Input ids and CSS classes have not changed. See the <a href="https://rstudio.github.io/sortable/articles/shiny_modules.html">vignette</a> for more information.</p>
+</li>
+</ul></div>
+<div class="section level3">
+<h3 id="enhancements-0-7-0">Enhancements<a class="anchor" aria-label="anchor" href="#enhancements-0-7-0"></a></h3>
 <ul><li>
 <code><a href="../reference/bucket_list.html">bucket_list()</a></code> gains an <code>input_id</code> argument, so that bucket lists with the same <code>group_name</code> can each have their own input value. This defaults to <code>group_name</code>, so existing code is not affected. If bucket lists do overwrite each other’s input value, there is now a warning in the R console and the browser console. <a href="https://github.com/rstudio/sortable/issues/119" class="external-link">#119</a></li>
 <li>
 <code><a href="../reference/bucket_list.html">bucket_list()</a></code> now keeps the <code>pull</code> and <code>put</code> elements of the <code>group</code> option. Previously these were ignored. Use these to copy items instead of moving them, or to limit the number of items in a rank list. See <code><a href="../reference/bucket_list.html">?bucket_list</a></code> for an example.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="deprecations-development-version">Deprecations<a class="anchor" aria-label="anchor" href="#deprecations-development-version"></a></h3>
+<h3 id="deprecations-0-7-0">Deprecations<a class="anchor" aria-label="anchor" href="#deprecations-0-7-0"></a></h3>
 <ul><li>The <code>group_put_max</code> argument of <code><a href="../reference/bucket_list.html">bucket_list()</a></code> is deprecated. It never had any effect. Use the <code>put</code> element of the <code>group</code> option instead.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-0-7-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-7-0"></a></h3>
 <ul><li>The startup message can now be suppressed with <code><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressPackageStartupMessages()</a></code>.</li>
 <li>
 <code><a href="../reference/bucket_list.html">bucket_list()</a></code> now applies <code>options</code> to each rank list. Previously these were ignored. Options set in <code><a href="../reference/add_rank_list.html">add_rank_list()</a></code> take precedence.</li>
@@ -71,14 +80,14 @@
 <li>The example app for <code>shiny</code> modules now works, and the example for <code><a href="../reference/update_bucket_list.html">update_bucket_list()</a></code> finds its app.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-0-7-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-7-0"></a></h3>
 <ul><li>New vignette on linking independent rank lists with a shared group. <a href="https://github.com/rstudio/sortable/issues/51" class="external-link">#51</a></li>
 <li>The help for <code><a href="../reference/rank_list.html">rank_list()</a></code> and <code><a href="../reference/sortable_js_capture_input.html">sortable_js_capture_input()</a></code> explains how to detect changes if items have the same text. <a href="https://github.com/rstudio/sortable/issues/121" class="external-link">#121</a></li>
 <li>The cloning vignette explains how to clone items in <code><a href="../reference/rank_list.html">rank_list()</a></code> and <code><a href="../reference/bucket_list.html">bucket_list()</a></code>. <a href="https://github.com/rstudio/sortable/issues/107" class="external-link">#107</a></li>
 <li>The vignette on updating a rank list has a new example, with a dynamic number of rank lists that are restored when the app starts. <a href="https://github.com/rstudio/sortable/issues/52" class="external-link">#52</a>, <a href="https://github.com/rstudio/sortable/issues/101" class="external-link">#101</a></li>
 </ul></div>
 <div class="section level3">
-<h3 id="updates-development-version">Updates<a class="anchor" aria-label="anchor" href="#updates-development-version"></a></h3>
+<h3 id="updates-0-7-0">Updates<a class="anchor" aria-label="anchor" href="#updates-0-7-0"></a></h3>
 <ul><li>Update <code>Sortable.js</code> to version 1.15.7</li>
 </ul></div>
 </div>
